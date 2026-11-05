@@ -1,0 +1,10 @@
+
+K210 SPEAKER PT8211/PAM8403 rate=15625 bits=16 right-justified amplitude=2048
+ÿPASS SPEAKER LEFT tone=440 frames=15625 elapsed_ms=999 tx_overrun=0
+PASS SPEAKER RIGHT tone=880 frames=15625 elapsed_ms=999 tx_overrun=0
+PASS SPEAKER BOTH tone=660 frames=15625 elapsed_ms=999 tx_overrun=0
+PASS SPEAKER clocks stopped cer=0 iter=0 ier=0 IO33/34/35=GPIO_LOW
+READY echo: DAC clocks stopped; DAC and amplifier still powered
+K210
+
+PASS UART RX/TX echo

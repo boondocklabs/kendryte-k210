@@ -1,0 +1,22 @@
+
+K210 EMBASSY AT SOCKETS
+PASS ASYNC WIFI cancellation/reset recovery
+PASS ASYNC WIFI initialize/scan networks=11 passive=false beats=2181
+PASS ASYNC WIFI join/IPv4/DNS (identifiers redacted)
+TCP connected cycle=0
+PASS ASYNC WIFI binary TCP echo cycle=0 sizes=1/511/2048/3073 beats=5287
+TCP connected cycle=1
+PASS ASYNC WIFI binary TCP echo cycle=1 sizes=1/511/2048/3073 beats=5846
+TCP connected cycle=2
+PASS ASYNC WIFI binary TCP echo cycle=2 sizes=1/511/2048/3073 beats=6404
+PASS ASYNC WIFI sockets and concurrent timers
+PASS ASYNC WIFI UART2 buffered RX irq=21056 bytes=21056 dropped=0
+READY echo: Embassy AT sockets tested
+ÿK210
+
+PASS UART RX/TX echo
+ASYNC WIFI beats=6904 idle=129149
+ASYNC WIFI beats=7404 idle=129748
+ASYNC WIFI beats=7904 idle=130347
+ASYNC WIFI beats=8404 idle=130946
+ASYNC WIFI beats=8899 idle=131539

@@ -1,0 +1,5 @@
+
+K210 EMBASSY AT BAUD TEST
+PASS ASYNC WIFI cancellation/reset recovery
+PASS ASYNC WIFI initialize/scan networks=6 passive=false beats=2171
+PASS ASYNC WIFI join/IPv4/DNS (identifiers redacted)

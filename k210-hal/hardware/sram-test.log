@@ -1,0 +1,10 @@
+
+K210 HAL MAIX DOCK SRAM TEST cpu=390000000 baud=115214
+PASS GPIO allocation, latch, direction; input=true
+PASS GPIO drop and reclaim
+PASS delay mtime_ticks=780002 expected=780000
+PASS UART flush
+READY echo: send K210, receive K210
+ÿK210
+
+PASS UART RX/TX echo

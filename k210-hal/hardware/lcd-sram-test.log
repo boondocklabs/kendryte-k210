@@ -1,0 +1,8 @@
+
+K210 HAL MAIX DOCK LCD TEST cpu=390000000
+LCD WR clock=9750000 Hz
+PASS LCD init, rotations, RGB565 fills and graphics text
+READY echo: LCD demo remains visible
+ÿK210
+
+PASS UART RX/TX echo

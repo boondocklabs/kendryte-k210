@@ -1,0 +1,31 @@
+name: Release artifacts
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+  artifacts:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.99.1'
+          targets: riscv64imac-unknown-none-elf
+      - run: cargo fetch --locked
+      - run: python3 k210-hal/tools/check_release.py
+      - run: cargo package --locked -p kendryte-k210
+      - run: cargo build --locked --release --all-features --examples --target riscv64imac-unknown-none-elf
+      - name: Assemble source and SRAM firmware archives
+        run: python3 k210-hal/tools/package_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kendryte-k210-release-candidate
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,22 @@
+
+K210 ASYNC SPI/DVP TEST
+PASS ASYNC SPI0 DMA modes/rates/tails/cancel/recovery irq=370
+PASS ASYNC SPI1 DMA modes/rates/tails/cancel/recovery irq=740
+PASS ASYNC SPI device CS cancellation
+ASYNC initializing GC0328 and LCD
+PASS ASYNC DVP pending capture cancellation
+ÿASYNC CAMERA frame=8 hash=8c96d2f3 dvp=(8, 8) beats=1533
+PASS ASYNC DVP frame DMA and LCD preview
+READY echo: async SPI/DVP validated
+K210
+
+PASS UART RX/TX echo
+ASYNC CAMERA frame=16 hash=42ba977f dvp=(16, 16) beats=1736
+ASYNC CAMERA frame=24 hash=e1ffcbcd dvp=(24, 24) beats=1942
+ASYNC CAMERA frame=32 hash=1d82df50 dvp=(32, 32) beats=2148
+ASYNC CAMERA frame=40 hash=f8f336d1 dvp=(40, 40) beats=2354
+ASYNC CAMERA frame=48 hash=59a9ad11 dvp=(48, 48) beats=2560
+ASYNC CAMERA frame=56 hash=8792c357 dvp=(56, 56) beats=2766
+ASYNC CAMERA frame=64 hash=289bc37a dvp=(64, 64) beats=2972
+ASYNC CAMERA frame=72 hash=d8e6800e dvp=(72, 72) beats=3178
+ASYNC CAMERA frame=80 hash=d9370258 dvp=(80, 80) beats=3384

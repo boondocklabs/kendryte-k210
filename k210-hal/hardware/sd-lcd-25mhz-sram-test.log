@@ -1,0 +1,42 @@
+
+K210 SD LCD READ ONLY BENCHMARK
+ÿPASS SD LCD async CRC reads/progress/rate
+READY echo: read-only SD LCD benchmark running
+K210
+
+PASS UART RX/TX echo
+SD LCD pass=1 blocks=3136/16384 rate_kib_s=1566 elapsed_ms=1001 beats=492
+SD LCD pass=1 blocks=6464/16384 rate_kib_s=1581 elapsed_ms=2043 beats=991
+SD LCD pass=1 blocks=9792/16384 rate_kib_s=1587 elapsed_ms=3084 beats=1491
+SD LCD pass=1 blocks=12992/16384 rate_kib_s=1583 elapsed_ms=4102 beats=1981
+SD LCD pass=1 blocks=16256/16384 rate_kib_s=1590 elapsed_ms=5111 beats=2470
+SD LCD pass=1 blocks=16384/16384 rate_kib_s=1588 elapsed_ms=5158 beats=2490
+PASS SD LCD complete pass=1 bytes=8388608 elapsed_ms=5170 rate_kib_s=1584 frames=155 fps_x10=299 read_us=4887162 draw_us=240125
+SD LCD pass=2 blocks=3200/16384 rate_kib_s=1590 elapsed_ms=1006 beats=4488
+SD LCD pass=2 blocks=6528/16384 rate_kib_s=1621 elapsed_ms=2013 beats=4956
+SD LCD pass=2 blocks=9920/16384 rate_kib_s=1633 elapsed_ms=3036 beats=5433
+SD LCD pass=2 blocks=13376/16384 rate_kib_s=1642 elapsed_ms=4073 beats=5919
+SD LCD pass=2 blocks=16384/16384 rate_kib_s=1645 elapsed_ms=4977 beats=6342
+PASS SD LCD complete pass=2 bytes=8388608 elapsed_ms=4989 rate_kib_s=1642 frames=149 fps_x10=298 read_us=4719410 draw_us=239829
+SD LCD pass=3 blocks=3328/16384 rate_kib_s=1649 elapsed_ms=1009 beats=8332
+SD LCD pass=3 blocks=6720/16384 rate_kib_s=1651 elapsed_ms=2035 beats=8809
+SD LCD pass=3 blocks=10176/16384 rate_kib_s=1653 elapsed_ms=3077 beats=9295
+SD LCD pass=3 blocks=13632/16384 rate_kib_s=1655 elapsed_ms=4116 beats=9781
+SD LCD pass=3 blocks=16384/16384 rate_kib_s=1656 elapsed_ms=4945 beats=10168
+PASS SD LCD complete pass=3 bytes=8388608 elapsed_ms=4958 rate_kib_s=1652 frames=148 fps_x10=298 read_us=4691472 draw_us=236210
+SD LCD pass=4 blocks=3328/16384 rate_kib_s=1649 elapsed_ms=1009 beats=12157
+SD LCD pass=4 blocks=6656/16384 rate_kib_s=1650 elapsed_ms=2016 beats=12625
+SD LCD pass=4 blocks=10048/16384 rate_kib_s=1652 elapsed_ms=3041 beats=13102
+SD LCD pass=4 blocks=13504/16384 rate_kib_s=1653 elapsed_ms=4083 beats=13588
+SD LCD pass=4 blocks=16384/16384 rate_kib_s=1655 elapsed_ms=4949 beats=13993
+PASS SD LCD complete pass=4 bytes=8388608 elapsed_ms=4961 rate_kib_s=1651 frames=148 fps_x10=298 read_us=4690906 draw_us=240287
+SD LCD pass=5 blocks=3328/16384 rate_kib_s=1649 elapsed_ms=1009 beats=15982
+SD LCD pass=5 blocks=6656/16384 rate_kib_s=1650 elapsed_ms=2016 beats=16450
+SD LCD pass=5 blocks=10048/16384 rate_kib_s=1652 elapsed_ms=3041 beats=16927
+SD LCD pass=5 blocks=13504/16384 rate_kib_s=1654 elapsed_ms=4082 beats=17413
+SD LCD pass=5 blocks=16384/16384 rate_kib_s=1655 elapsed_ms=4948 beats=17818
+PASS SD LCD complete pass=5 bytes=8388608 elapsed_ms=4961 rate_kib_s=1651 frames=148 fps_x10=298 read_us=4690405 draw_us=240018
+SD LCD pass=6 blocks=3328/16384 rate_kib_s=1647 elapsed_ms=1010 beats=19808
+SD LCD pass=6 blocks=6656/16384 rate_kib_s=1650 elapsed_ms=2016 beats=20276
+SD LCD pass=6 blocks=10048/16384 rate_kib_s=1653 elapsed_ms=3039 beats=20753
+SD LCD pass=6 blocks=13504/16384 rate_kib_s=1655 elapsed_ms=4078 beats=21239

@@ -1,0 +1,25 @@
+
+K210 EMBASSY FACE BOOT
+
+K210 EMBASSY FACE CAMERA
+PASS FACE model v3 layers=24 memory=45000 input=320x240x3
+PASS FACE KPU RGB word upload 3840 exact bytes
+PASS FACE KPU multi-load 65536 weights / 3 loads / 76800 exact outputs
+CLOCK cpu=390000000 kpu=390000000
+PASS EMBASSY FACE cancelled capture collection
+PASS EMBASSY FACE cancelled inference collection
+DIFF index=1032 direct=-0.67920303 copied=0
+DIFF index=1033 direct=-0.67920303 copied=0
+DIFF index=1034 direct=-0.67920303 copied=0
+DIFF index=1035 direct=-0.22640228 copied=0
+DIFF index=1036 direct=-0.22640228 copied=0
+DIFF index=1037 direct=-0.9056053 copied=0
+DIFF index=1038 direct=-0.67920303 copied=0
+DIFF index=1039 direct=-0.9056053 copied=0
+DIFF index=1040 direct=-1.3584061 copied=0
+DIFF index=1041 direct=-0.9056053 copied=0
+DIFF index=1042 direct=-0.9056053 copied=0
+DIFF index=1043 direct=-0.45280075 copied=0
+FAIL: resident/reference differences=7458 input=55a3004d/55a3004d frame_hash=Some(1451820377)/56890559 dvp=(2, 2) kpu_irq=48
+
+FAIL: HAL smoke test panic

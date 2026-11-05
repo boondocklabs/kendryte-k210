@@ -1,0 +1,42 @@
+
+K210 YOLOV2 FACE CAMERA
+PASS FACE model v3 layers=24 memory=45000 input=320x240x3
+PASS FACE KPU multi-load 65536 weights / 3 loads / 76800 exact outputs
+CLOCK cpu=390000000 kpu=390000000
+TIMING capture=60900 convert=14705 infer=100971 decode=8327 draw=662 lcd=15764 us
+FACE frame=1 count=0 best=0 input_hash=625ea24f ms=201
+ÿTIMING capture=52154 convert=14702 infer=100973 decode=8329 draw=658 lcd=15764 us
+FACE frame=2 count=0 best=0 input_hash=58f00b18 ms=192
+TIMING capture=52244 convert=14703 infer=100972 decode=8332 draw=657 lcd=15763 us
+FACE frame=3 count=0 best=0 input_hash=4add75fa ms=192
+PASS FACE live camera inference
+READY echo: YOLOv2 face camera running
+TIMING capture=54944 convert=14702 infer=100966 decode=8326 draw=657 lcd=15764 us
+FACE frame=4 count=0 best=0 input_hash=86dfb0a3 ms=195
+K210
+
+PASS UART RX/TX echo
+TIMING capture=63542 convert=14707 infer=100958 decode=8324 draw=656 lcd=15764 us
+FACE frame=8 count=0 best=0 input_hash=e8a429d7 ms=203
+TIMING capture=63529 convert=14707 infer=100968 decode=8326 draw=656 lcd=15763 us
+FACE frame=12 count=0 best=0 input_hash=0e1ce469 ms=203
+TIMING capture=63527 convert=14706 infer=100970 decode=8329 draw=657 lcd=15763 us
+FACE frame=16 count=0 best=0 input_hash=2d009f98 ms=203
+TIMING capture=63534 convert=14707 infer=100972 decode=8326 draw=656 lcd=15763 us
+FACE frame=20 count=0 best=0 input_hash=d65da5e4 ms=203
+TIMING capture=63541 convert=14706 infer=100985 decode=8328 draw=656 lcd=15763 us
+FACE frame=24 count=0 best=0 input_hash=2010e409 ms=203
+TIMING capture=63522 convert=14706 infer=100970 decode=8325 draw=657 lcd=15764 us
+FACE frame=28 count=0 best=0 input_hash=b574fedc ms=203
+TIMING capture=63531 convert=14706 infer=100964 decode=8323 draw=657 lcd=15763 us
+FACE frame=32 count=0 best=0 input_hash=406778c1 ms=203
+TIMING capture=63522 convert=14707 infer=100966 decode=8334 draw=657 lcd=15764 us
+FACE frame=36 count=0 best=0 input_hash=16dc085a ms=203
+TIMING capture=63531 convert=14706 infer=100965 decode=8323 draw=656 lcd=15763 us
+FACE frame=40 count=0 best=0 input_hash=917a9bf6 ms=203
+TIMING capture=63530 convert=14707 infer=100951 decode=8328 draw=657 lcd=15763 us
+FACE frame=44 count=0 best=0 input_hash=bccc483e ms=203
+TIMING capture=66795 convert=14706 infer=100958 decode=8326 draw=657 lcd=15764 us
+FACE frame=48 count=0 best=0 input_hash=8e1f5cff ms=207
+TIMING capture=66788 convert=14707 infer=100956 decode=8323 draw=657 lcd=15764 us
+FACE frame=52 count=0 best=0 input_hash=03c71744 ms=207

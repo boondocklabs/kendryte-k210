@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.kmodel binary
+*.bin binary
+# Preserve serial-prompt whitespace as test data, not source formatting errors.
+*.log text eol=lf -whitespace

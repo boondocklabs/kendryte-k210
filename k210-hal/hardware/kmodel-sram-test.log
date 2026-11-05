@@ -1,0 +1,26 @@
+
+K210 KMODEL CAMERA MNIST
+PASS KMODEL v3 layers=11 memory=14112 input=28x28x1
+MNIST sample=0 expected=7 predicted=7 confidence=985
+MNIST sample=1 expected=2 predicted=2 confidence=899
+MNIST sample=2 expected=1 predicted=1 confidence=977
+MNIST sample=3 expected=0 predicted=0 confidence=987
+MNIST sample=4 expected=4 predicted=4 confidence=920
+MNIST sample=5 expected=1 predicted=1 confidence=972
+MNIST sample=6 expected=4 predicted=4 confidence=973
+MNIST sample=7 expected=9 predicted=9 confidence=765
+PASS KMODEL labeled samples 8/8
+INFER frame=1 digit=8 confidence=445 ink=true input_hash=c6c025d8 ms=115
+ÿINFER frame=2 digit=8 confidence=345 ink=true input_hash=bc23cb3a ms=96
+INFER frame=3 digit=8 confidence=274 ink=true input_hash=040f0a24 ms=96
+PASS KMODEL live camera inference
+READY echo: MNIST camera running
+K210
+
+PASS UART RX/TX echo
+INFER frame=8 digit=1 confidence=257 ink=true input_hash=be74c103 ms=101
+INFER frame=16 digit=4 confidence=244 ink=true input_hash=7d6db28d ms=101
+INFER frame=24 digit=1 confidence=260 ink=true input_hash=7cd9a351 ms=101
+INFER frame=32 digit=1 confidence=264 ink=true input_hash=efaba007 ms=101
+INFER frame=40 digit=1 confidence=259 ink=true input_hash=3a702f92 ms=101
+INFER frame=48 digit=1 confidence=263 ink=true input_hash=fe617b14 ms=101

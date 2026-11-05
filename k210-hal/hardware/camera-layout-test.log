@@ -1,0 +1,5 @@
+PASS CAMERA layout diagnostic loaded
+READY echo: static DMA left / ROWS right
+ÿK210
+
+PASS UART RX/TX echo

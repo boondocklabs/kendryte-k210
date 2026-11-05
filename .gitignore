@@ -1,0 +1,14 @@
+/target/
+/dist/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+
+# Local Cargo Wi-Fi credentials and test endpoint
+/.cargo/wifi.local.toml

@@ -1,0 +1,48 @@
+
+K210 GENERAL-PURPOSE BUSES cpu=390000000
+SPI0 mode=0 hz=100000 bytes=257 PASS
+SPI0 mode=0 hz=1000000 bytes=257 PASS
+SPI0 mode=0 hz=9750000 bytes=257 PASS
+SPI0 mode=1 hz=100000 bytes=257 PASS
+SPI0 mode=1 hz=1000000 bytes=257 PASS
+SPI0 mode=1 hz=9750000 bytes=257 PASS
+SPI0 mode=2 hz=100000 bytes=257 PASS
+SPI0 mode=2 hz=1000000 bytes=257 PASS
+SPI0 mode=2 hz=9750000 bytes=257 PASS
+SPI0 mode=3 hz=100000 bytes=257 PASS
+SPI0 mode=3 hz=1000000 bytes=257 PASS
+SPI0 mode=3 hz=9750000 bytes=257 PASS
+PASS SPI0 loopback all modes, unequal buffers, timeout recovery
+SPI1 mode=0 hz=100000 bytes=257 PASS
+SPI1 mode=0 hz=1000000 bytes=257 PASS
+SPI1 mode=0 hz=9750000 bytes=257 PASS
+SPI1 mode=1 hz=100000 bytes=257 PASS
+SPI1 mode=1 hz=1000000 bytes=257 PASS
+SPI1 mode=1 hz=9750000 bytes=257 PASS
+SPI1 mode=2 hz=100000 bytes=257 PASS
+SPI1 mode=2 hz=1000000 bytes=257 PASS
+SPI1 mode=2 hz=9750000 bytes=257 PASS
+SPI1 mode=3 hz=100000 bytes=257 PASS
+SPI1 mode=3 hz=1000000 bytes=257 PASS
+SPI1 mode=3 hz=9750000 bytes=257 PASS
+PASS SPI1 loopback all modes, unequal buffers, timeout recovery
+PASS SPI device GPIO-CS mixed transaction
+I2C0 hz=100000 sensor=9d
+I2C write_read result=Ok(()) id=9d
+I2C0 33-byte read first=9d last=00
+I2C write_read result=Ok(()) id=9d
+PASS I2C0 camera ID, repeated starts, FIFO refill, NACK recovery
+I2C1 hz=399590 sensor=9d
+I2C write_read result=Ok(()) id=9d
+I2C1 33-byte read first=9d last=ff
+I2C write_read result=Ok(()) id=9d
+PASS I2C1 camera ID, repeated starts, FIFO refill, NACK recovery
+I2C2 hz=100000 sensor=9d
+I2C write_read result=Ok(()) id=9d
+I2C2 33-byte read first=9d last=ff
+I2C write_read result=Ok(()) id=9d
+PASS I2C2 camera ID, repeated starts, FIFO refill, NACK recovery
+READY echo: bus tests complete
+ÿK210
+
+PASS UART RX/TX echo

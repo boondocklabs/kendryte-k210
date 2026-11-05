@@ -1,0 +1,50 @@
+
+K210 ASYNC AES/SHA DMA LCD cpu=390000000
+AES128 Ecb ENC/DEC PASS
+AES192 Ecb ENC/DEC PASS
+AES256 Ecb ENC/DEC PASS
+AES128 Cbc { iv: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } ENC/DEC PASS
+AES192 Cbc { iv: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } ENC/DEC PASS
+AES256 Cbc { iv: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } ENC/DEC PASS
+SHA256 len=0 PASS
+SHA256 len=1 PASS
+SHA256 len=3 PASS
+SHA256 len=55 PASS
+SHA256 len=56 PASS
+SHA256 len=63 PASS
+SHA256 len=64 PASS
+SHA256 len=65 PASS
+SHA256 len=127 PASS
+SHA256 len=128 PASS
+SHA256 len=129 PASS
+SHA256 len=1024 PASS
+SHA256 len=4032 PASS
+SHA256 len=4087 PASS
+SHA256 len=4088 PASS
+SHA256 len=4095 PASS
+SHA256 len=4096 PASS
+SHA256 len=4097 PASS
+SHA256 len=16384 PASS
+SHA256 len=65536 PASS
+PASS CRYPTO SHA256 21 vectors native-DMA/blocking
+PASS CRYPTO AES 3072 alignment/tail and 72 chunk-boundary operations
+PASS CRYPTO 64KiB multi-chunk/OpenSSL digests/unaligned guards
+PASS CRYPTO AES 12 vectors DMA/blocking/bounds
+PASS CRYPTO cancellation/masked-IRQ timeout/cleanup/recovery
+PASS CRYPTO native SHA 96 cancellation/recovery cycles
+PASS CRYPTO AES 96 cancellation/recovery cycles
+PASS CRYPTO Blocking/Async reuse/empty AES
+ÿCRYPTO round=1 kib_s=[30741, 20006, 19998, 20829] calls=[241, 157, 157, 163] us=[501735, 502226, 502429, 500832] beats=1344 irq=9913
+PASS CRYPTO DMA throughput/concurrent heartbeat/LCD
+READY echo: async crypto benchmark running
+K210
+CRYPTO round=2 kib_s=[30733, 20005, 20002, 20829] calls=[2
+PASS UART RX/TX echo
+41, 157, 157, 163] us=[501857, 502269, 502344, 500834] beats=2315 irq=15962
+CRYPTO round=3 kib_s=[30735, 20002, 20002, 20827] calls=[241, 157, 157, 163] us=[501833, 502340, 502325, 500880] beats=3286 irq=22011
+CRYPTO round=4 kib_s=[30719, 20002, 20002, 20830] calls=[240, 157, 157, 163] us=[500005, 502328, 502348, 500812] beats=4256 irq=28043
+CRYPTO round=5 kib_s=[30735, 19997, 20002, 20825] calls=[241, 157, 157, 163] us=[501825, 502451, 502325, 500922] beats=5228 irq=34092
+CRYPTO round=6 kib_s=[30736, 20003, 20000, 20826] calls=[241, 157, 157, 163] us=[501819, 502311, 502378, 500895] beats=6199 irq=40141
+CRYPTO round=7 kib_s=[30731, 20003, 19995, 20825] calls=[241, 157, 157, 163] us=[501888, 502301, 502512, 500913] beats=7171 irq=46190
+CRYPTO round=8 kib_s=[30735, 20002, 19995, 20822] calls=[241, 157, 157, 163] us=[501838, 502329, 502521, 500992] beats=8142 irq=52239
+CRYPTO round=9 kib_s=[30732, 20002, 20000, 20824] calls=[241, 157, 157, 163] us=[501877, 502335, 502393, 500942] beats=9113 irq=58288

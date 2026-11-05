@@ -1,0 +1,8 @@
+
+K210 EMBASSY AT SOCKETS
+PASS ASYNC WIFI initialize/scan networks=12 passive=false beats=1659
+PASS ASYNC WIFI join/IPv4/DNS (identifiers redacted)
+FAIL: TCP connect At stats=RxStats { interrupts: 1631, received: 1631, dropped: 0 }
+
+FAIL: WiFi hart=0 panicked at embassy-kendryte/examples/async_wifi.rs:146:21:
+TCP connect failed

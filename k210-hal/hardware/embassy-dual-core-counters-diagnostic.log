@@ -1,0 +1,6 @@
+
+K210 EMBASSY DUAL CORE cpu=390000000
+DUAL ms=1000 rounds=0 beats=[332, 0] shared=[332, 0] idle=[333, 0] ipi=[334, 0] timer_irq=333
+
+FAIL: dual-core hart=0 panicked at embassy-kendryte/examples/dual_core.rs:159:13:
+assertion failed: beats[0] > 0 && beats[1] > 0 && idle[0] > 0 && idle[1] > 0

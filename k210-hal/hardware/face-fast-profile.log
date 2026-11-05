@@ -1,0 +1,46 @@
+
+K210 YOLOV2 FACE CAMERA
+PASS FACE model v3 layers=24 memory=45000 input=320x240x3
+PASS FACE KPU multi-load 65536 weights / 3 loads / 76800 exact outputs
+CLOCK cpu=390000000 kpu=390000000
+TIMING capture=60905 convert=14903 infer=68351 decode=8353 draw=620 lcd=15764 us
+FACE frame=1 count=0 best=0 input_hash=902ea733 ms=168
+ÿTIMING capture=59722 convert=14902 infer=68353 decode=8355 draw=618 lcd=15763 us
+FACE frame=2 count=0 best=0 input_hash=7c2874f9 ms=167
+TIMING capture=50772 convert=14902 infer=68317 decode=8235 draw=618 lcd=15763 us
+FACE frame=3 count=0 best=0 input_hash=56e363a1 ms=158
+PASS FACE live camera inference
+READY echo: YOLOv2 face camera running
+TIMING capture=44591 convert=14902 infer=68350 decode=8355 draw=617 lcd=15763 us
+FACE frame=4 count=0 best=0 input_hash=78fc966b ms=152
+K210
+
+PASS UART RX/TX echo
+TIMING capture=62083 convert=14906 infer=68353 decode=8239 draw=617 lcd=15763 us
+FACE frame=8 count=0 best=0 input_hash=e970f64d ms=169
+TIMING capture=62081 convert=14907 infer=68354 decode=8241 draw=617 lcd=15763 us
+FACE frame=12 count=0 best=0 input_hash=ef92c93b ms=169
+TIMING capture=62142 convert=14906 infer=68352 decode=8241 draw=617 lcd=15763 us
+FACE frame=16 count=0 best=0 input_hash=0cc27f17 ms=170
+TIMING capture=62097 convert=14907 infer=68334 decode=8246 draw=616 lcd=15763 us
+FACE frame=20 count=0 best=0 input_hash=b9ced7ca ms=169
+TIMING capture=62089 convert=14907 infer=68350 decode=8239 draw=617 lcd=15763 us
+FACE frame=24 count=0 best=0 input_hash=6616cc84 ms=169
+TIMING capture=62091 convert=14906 infer=68345 decode=8236 draw=616 lcd=15763 us
+FACE frame=28 count=0 best=0 input_hash=7afa7f5c ms=169
+TIMING capture=62083 convert=14907 infer=68352 decode=8241 draw=616 lcd=15763 us
+FACE frame=32 count=0 best=0 input_hash=c4fe5ff1 ms=169
+TIMING capture=62088 convert=14908 infer=68351 decode=8233 draw=617 lcd=15763 us
+FACE frame=36 count=0 best=0 input_hash=48632256 ms=169
+TIMING capture=62086 convert=14906 infer=68351 decode=8237 draw=617 lcd=15763 us
+FACE frame=40 count=0 best=0 input_hash=a02fe737 ms=169
+TIMING capture=61965 convert=14907 infer=68342 decode=8233 draw=617 lcd=15763 us
+FACE frame=44 count=0 best=0 input_hash=53f14a47 ms=169
+TIMING capture=62101 convert=14907 infer=68343 decode=8235 draw=617 lcd=15763 us
+FACE frame=48 count=0 best=0 input_hash=b4326b45 ms=169
+TIMING capture=62097 convert=14907 infer=68355 decode=8236 draw=617 lcd=15763 us
+FACE frame=52 count=0 best=0 input_hash=5ff8ddd3 ms=169
+TIMING capture=62016 convert=14906 infer=68289 decode=8240 draw=617 lcd=15763 us
+FACE frame=56 count=0 best=0 input_hash=1fc273e2 ms=169
+TIMING capture=62094 convert=14907 infer=68338 decode=8241 draw=616 lcd=15763 us
+FACE frame=60 count=0 best=0 input_hash=215a9c14 ms=169

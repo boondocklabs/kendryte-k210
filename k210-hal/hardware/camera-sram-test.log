@@ -1,0 +1,21 @@
+
+K210 HAL CAMERA GC0328 cpu=390000000
+PASS CAMERA sensor=GC0328 id=0x9d xclk=24375000
+CAMERA frame=1 hash=d9e95e7b fps10=134
+ÿCAMERA frame=2 hash=2e84ea98 fps10=147
+PASS CAMERA RGB565 capture and LCD preview DMA
+READY echo: live camera preview running
+CAMERA frame=3 hash=a1dc37f9 fps10=133
+K210
+
+PASS UART RX/TX echo
+CAMERA frame=8 hash=108f7c5e fps10=150
+CAMERA frame=16 hash=a64d56c0 fps10=147
+CAMERA frame=24 hash=6cdd16be fps10=147
+CAMERA frame=32 hash=d363e737 fps10=147
+CAMERA frame=40 hash=63db8aa4 fps10=147
+CAMERA frame=48 hash=b9de12f3 fps10=147
+CAMERA frame=56 hash=c36f382b fps10=147
+CAMERA frame=64 hash=132f518e fps10=147
+CAMERA frame=72 hash=7d92125b fps10=147
+CAMERA frame=80 hash=7f135589 fps10=147

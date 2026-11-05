@@ -1,0 +1,24 @@
+
+K210 DSP TEST cpu=390000000
+FFT n=64 first=Complex { re: 1024, im: 0 } last=Complex { re: 1024, im: 0 }
+PASS FFT 64-point impulse and inverse
+FFT tone n=64 peak=16 value=Complex { re: 1024, im: 0 }
+FFT n=128 first=Complex { re: 1024, im: 0 } last=Complex { re: 1024, im: 0 }
+PASS FFT 128-point impulse and inverse
+FFT tone n=128 peak=32 value=Complex { re: 2048, im: 0 }
+FFT n=256 first=Complex { re: 1024, im: 0 } last=Complex { re: 1024, im: 0 }
+PASS FFT 256-point impulse and inverse
+FFT tone n=256 peak=64 value=Complex { re: 4096, im: 0 }
+FFT n=512 first=Complex { re: 1024, im: 0 } last=Complex { re: 1024, im: 0 }
+PASS FFT 512-point impulse and inverse
+FFT tone n=512 peak=128 value=Complex { re: 8192, im: 0 }
+PASS APU gain, direction, delays, decimation and internal FFT selection
+APU microphone block=0 rate=15625 min=-1886 max=1186
+APU microphone block=1 rate=15625 min=420 max=1174
+APU microphone block=2 rate=15625 min=-80 max=420
+PASS APU microphone capture and 512-point audio FFT
+PASS APU sixteen direction sample blocks first=0 last=-284
+READY echo: DSP test complete
+ÿK210
+
+PASS UART RX/TX echo

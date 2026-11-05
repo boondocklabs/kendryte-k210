@@ -1,0 +1,9 @@
+
+K210 SPEAKER PT8211/PAM8403 rate=15625 bits=16 right-justified amplitude=2048
+ÿPASS SPEAKER LEFT tone=440 frames=15625 elapsed_ms=999 tx_overrun=0
+PASS SPEAKER RIGHT tone=880 frames=15625 elapsed_ms=999 tx_overrun=0
+PASS SPEAKER BOTH tone=660 frames=15625 elapsed_ms=999 tx_overrun=0
+READY echo: speaker sequence complete; continuous digital silence
+K210
+
+PASS UART RX/TX echo

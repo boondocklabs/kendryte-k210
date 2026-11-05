@@ -1,0 +1,78 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.99.1'
+          components: rustfmt, clippy
+          targets: riscv64imac-unknown-none-elf
+      - run: cargo fmt --all --check
+      - run: python3 -m unittest discover -s embassy-kendryte/tools -p 'test_*.py'
+      - run: cargo check --locked -p kendryte-k210 --no-default-features
+      - run: cargo test --locked --workspace --all-features
+      - run: cargo test --locked --workspace --all-features --examples
+      - run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      - run: cargo doc --locked --workspace --all-features --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - run: python3 k210-hal/tools/check_release.py
+      - run: cargo package --locked -p kendryte-k210
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.99.1'
+          components: clippy
+          targets: riscv64imac-unknown-none-elf
+      - run: cargo build --locked -p embassy-kendryte --release --features hardware-examples --examples --target riscv64imac-unknown-none-elf
+      - run: cargo check --locked -p embassy-kendryte --no-default-features --features dual-hart --target riscv64imac-unknown-none-elf
+      - run: cargo build --locked -p embassy-kendryte --release --all-features --examples --target riscv64imac-unknown-none-elf
+      - run: cargo clippy --locked -p embassy-kendryte --release --all-features --lib --examples --target riscv64imac-unknown-none-elf -- -D warnings
+      - run: cargo build --locked --release --all-features --examples --target riscv64imac-unknown-none-elf
+      - run: cargo clippy --locked --release --all-features --examples --target riscv64imac-unknown-none-elf -- -D warnings
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.99.1'
+      - run: cargo package --locked -p kendryte-k210 --no-verify
+      - name: Locate isolated HAL source package
+        id: hal-package
+        run: |
+          python3 - <<'PYTHON' >> "$GITHUB_OUTPUT"
+          import tomllib
+          from pathlib import Path
+          version = tomllib.loads(Path('k210-hal/Cargo.toml').read_text())['package']['version']
+          print(f'directory=target/package/kendryte-k210-{version}')
+          PYTHON
+      - run: tar -xf '${{ steps.hal-package.outputs.directory }}.crate' -C target/package
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.75.0'
+          targets: riscv64imac-unknown-none-elf
+      - working-directory: ${{ steps.hal-package.outputs.directory }}
+        run: cargo +1.75.0 check --locked --lib
+      - working-directory: ${{ steps.hal-package.outputs.directory }}
+        run: cargo +1.75.0 check --locked --lib --target riscv64imac-unknown-none-elf
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.81.0'
+          targets: riscv64imac-unknown-none-elf
+      - working-directory: ${{ steps.hal-package.outputs.directory }}
+        run: cargo +1.81.0 check --locked --lib --features async
+      - working-directory: ${{ steps.hal-package.outputs.directory }}
+        run: cargo +1.81.0 check --locked --lib --features async --target riscv64imac-unknown-none-elf

@@ -1,0 +1,18 @@
+
+K210 EMBASSY ASYNC BLINKY cpu=390000000 clint=7800000 tick_hz=1000000
+PASS EMBASSY nested critical sections
+PASS EMBASSY self-wake polls=4
+ÿASYNC ms=1000 cycle_ms=1000 led=4 heartbeat=27 timer_irq=131 idle=131
+ASYNC ms=2005 cycle_ms=2005 led=8 heartbeat=54 timer_irq=262 idle=262
+ASYNC ms=3001 cycle_ms=3001 led=12 heartbeat=81 timer_irq=392 idle=392
+PASS EMBASSY concurrent LED/heartbeat/console timers
+PASS EMBASSY CLINT clock and WFI wakeups
+READY echo: async blinky continues
+K210
+
+PASS UART RX/TX echo
+ASYNC ms=4008 cycle_ms=4008 led=16 heartbeat=108 timer_irq=522 idle=522
+ASYNC ms=5004 cycle_ms=5004 led=20 heartbeat=135 timer_irq=652 idle=652
+ASYNC ms=6000 cycle_ms=6000 led=24 heartbeat=162 timer_irq=782 idle=782
+ASYNC ms=7006 cycle_ms=7006 led=28 heartbeat=189 timer_irq=913 idle=913
+ASYNC ms=8002 cycle_ms=8002 led=32 heartbeat=216 timer_irq=1043 idle=1043

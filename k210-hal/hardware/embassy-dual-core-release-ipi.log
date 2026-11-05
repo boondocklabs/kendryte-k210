@@ -1,0 +1,23 @@
+
+K210 EMBASSY DUAL CORE cpu=390000000
+DUAL ms=1000 rounds=16896 beats=[332, 142] shared=[332, 142] idle=[17981, 17260] ipi=[17741, 17305] timer_irq=1264
+ÿDUAL ms=2009 rounds=20000 beats=[665, 286] shared=[665, 286] idle=[21666, 20544] ipi=[21270, 20600] timer_irq=1884
+PASS DUAL channel ping-pong 20000 checked payloads
+PASS DUAL cross-core wakeups and WFI
+PASS DUAL timers on both cores
+PASS DUAL nested critical sections and shared memory
+READY echo: dual-core timers continue
+DUAL ms=3037 rounds=20000 beats=[998, 433] shared=[998, 433] idle=[22142, 20691] ipi=[21605, 20747] timer_irq=2365
+K210
+
+PASS UART RX/TX echo
+DUAL ms=4047 rounds=20000 beats=[1331, 577] shared=[1331, 577] idle=[22617, 20835] ipi=[21939, 20891] timer_irq=2843
+DUAL ms=5056 rounds=20000 beats=[1664, 721] shared=[1664, 721] idle=[23091, 20979] ipi=[22273, 21035] timer_irq=3320
+DUAL ms=6066 rounds=20000 beats=[1997, 865] shared=[1997, 865] idle=[23565, 21123] ipi=[22607, 21179] timer_irq=3798
+DUAL ms=7075 rounds=20000 beats=[2330, 1009] shared=[2330, 1009] idle=[24039, 21267] ipi=[22941, 21323] timer_irq=4276
+DUAL ms=8085 rounds=20000 beats=[2663, 1154] shared=[2663, 1154] idle=[24515, 21412] ipi=[23275, 21468] timer_irq=4755
+DUAL ms=9094 rounds=20000 beats=[2996, 1298] shared=[2996, 1298] idle=[24991, 21556] ipi=[23609, 21612] timer_irq=5233
+DUAL ms=10104 rounds=20000 beats=[3329, 1442] shared=[3329, 1442] idle=[25466, 21700] ipi=[23943, 21756] timer_irq=5711
+DUAL ms=11114 rounds=20000 beats=[3662, 1586] shared=[3662, 1586] idle=[25942, 21844] ipi=[24277, 21900] timer_irq=6189
+DUAL ms=12123 rounds=20000 beats=[3995, 1730] shared=[3995, 1730] idle=[26418, 21988] ipi=[24611, 22044] timer_irq=6667
+DUAL ms=13133 rounds=20000 beats=[4328, 1874] shared=[4328, 1874] idle=[26892, 22132] ipi=[24945, 22188] timer_irq=7145

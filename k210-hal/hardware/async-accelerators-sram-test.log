@@ -1,0 +1,42 @@
+
+K210 ASYNC ACCELERATOR TEST
+PASS ASYNC FFT 64 impulse/inverse/tone
+PASS ASYNC FFT 128 impulse/inverse/tone
+PASS ASYNC FFT 256 impulse/inverse/tone
+PASS ASYNC FFT 512 impulse/inverse/tone
+PASS ASYNC FFT cancellation/recovery dma_irq=25
+PASS ASYNC KPU pointwise/spatial/channels/pooling irq=4
+PASS ASYNC KPU cancelled layer collection/reuse
+ASYNC MIC block=0 rate=15625 min=-1460 max=-788
+ASYNC MIC block=1 rate=15625 min=-790 max=-420
+ASYNC MIC block=2 rate=15625 min=-425 max=-172
+ASYNC MIC block=3 rate=15625 min=-177 max=-32
+ASYNC MIC block=4 rate=15625 min=-53 max=55
+ASYNC MIC block=5 rate=15625 min=44 max=76
+ASYNC MIC block=6 rate=15625 min=56 max=127
+ASYNC MIC block=7 rate=15625 min=63 max=112
+PASS ASYNC APU voice/cancellation/recovery apu_irq=9 beats=181
+PASS ASYNC APU sixteen direction blocks
+READY echo: async accelerators validated
+ÿK210
+
+PASS UART RX/TX echo
+ASYNC AUDIO frame=8 bin=1 apu_irq=18 dma_irq=73 kpu_irq=14 beats=326
+ASYNC AUDIO frame=16 bin=1 apu_irq=26 dma_irq=97 kpu_irq=22 beats=455
+ASYNC AUDIO frame=24 bin=1 apu_irq=34 dma_irq=121 kpu_irq=30 beats=584
+ASYNC AUDIO frame=32 bin=1 apu_irq=42 dma_irq=145 kpu_irq=38 beats=713
+ASYNC AUDIO frame=40 bin=1 apu_irq=50 dma_irq=169 kpu_irq=46 beats=842
+ASYNC AUDIO frame=48 bin=20 apu_irq=58 dma_irq=193 kpu_irq=54 beats=971
+ASYNC AUDIO frame=56 bin=1 apu_irq=66 dma_irq=217 kpu_irq=62 beats=1100
+ASYNC AUDIO frame=64 bin=1 apu_irq=74 dma_irq=241 kpu_irq=70 beats=1229
+ASYNC AUDIO frame=72 bin=1 apu_irq=82 dma_irq=265 kpu_irq=78 beats=1358
+ASYNC AUDIO frame=80 bin=1 apu_irq=90 dma_irq=289 kpu_irq=86 beats=1487
+ASYNC AUDIO frame=88 bin=1 apu_irq=98 dma_irq=313 kpu_irq=94 beats=1616
+ASYNC AUDIO frame=96 bin=1 apu_irq=106 dma_irq=337 kpu_irq=102 beats=1745
+ASYNC AUDIO frame=104 bin=1 apu_irq=114 dma_irq=361 kpu_irq=110 beats=1873
+ASYNC AUDIO frame=112 bin=1 apu_irq=122 dma_irq=385 kpu_irq=118 beats=2001
+ASYNC AUDIO frame=120 bin=2 apu_irq=130 dma_irq=409 kpu_irq=126 beats=2129
+ASYNC AUDIO frame=128 bin=1 apu_irq=138 dma_irq=433 kpu_irq=134 beats=2257
+ASYNC AUDIO frame=136 bin=1 apu_irq=146 dma_irq=457 kpu_irq=142 beats=2385
+ASYNC AUDIO frame=144 bin=1 apu_irq=154 dma_irq=481 kpu_irq=150 beats=2513
+ASYNC AUDIO frame=152 bin=62 apu_irq=162 dma_irq=505 kpu_irq=158 beats=2641

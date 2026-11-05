@@ -1,0 +1,18 @@
+
+K210 LIVE SPECTRUM cpu=390000000
+SPECTRUM frame=1 peak_hz=31 level_db10=-12 fps10=238 clips=1 range=-10200..2165
+ÿPASS LIVE spectrum: microphone + APU + hardware FFT + LCD
+READY echo: live spectrum running
+K210
+
+PASS UART RX/TX echo
+SPECTRUM frame=16 peak_hz=31 level_db10=-563 fps10=291 clips=1 range=-12..35
+SPECTRUM frame=32 peak_hz=61 level_db10=-571 fps10=295 clips=1 range=-40..-12
+SPECTRUM frame=48 peak_hz=31 level_db10=-612 fps10=296 clips=1 range=-17..4
+SPECTRUM frame=64 peak_hz=61 level_db10=-714 fps10=297 clips=1 range=-9..7
+SPECTRUM frame=80 peak_hz=1160 level_db10=-329 fps10=297 clips=1 range=-110..105
+SPECTRUM frame=96 peak_hz=31 level_db10=-567 fps10=297 clips=1 range=-14..13
+SPECTRUM frame=112 peak_hz=31 level_db10=-632 fps10=298 clips=1 range=-14..11
+SPECTRUM frame=128 peak_hz=92 level_db10=-615 fps10=298 clips=1 range=-19..19
+SPECTRUM frame=144 peak_hz=1251 level_db10=-586 fps10=298 clips=1 range=-28..25
+SPECTRUM frame=160 peak_hz=1251 

@@ -1,0 +1,28 @@
+
+K210 INTERRUPTS/TIMERS cpu=390000000
+CLOCK timer=13000000 clint=7800000
+TIMER channel=0 count=240 expected~240
+TIMER channel=1 count=120 expected~120
+TIMER channel=2 count=80 expected~80
+TIMER channel=3 count=60 expected~60
+TIMER channel=4 count=48 expected~48
+TIMER channel=5 count=40 expected~40
+TIMER channel=6 count=34 expected~34
+TIMER channel=7 count=30 expected~30
+TIMER channel=8 count=26 expected~26
+TIMER channel=9 count=24 expected~24
+TIMER channel=10 count=21 expected~21
+TIMER channel=11 count=20 expected~20
+TIMER mean_cycles=389999 expected=390000
+PASS TIMER all 12 channels and PLIC shared IRQ pairs
+PASS TIMER masked polling and one-shot stop
+PASS IRQ nested mask and previous-state restoration
+PASS PLIC priority threshold and pending delivery
+PASS TIMER one-shot and periodic sibling
+PASS CLINT software interrupt and clear
+PASS CLINT counter frequency and timer deadlines
+PASS IRQ all 32 floating-point registers preserved
+READY echo: interrupt tests complete
+ÿK210
+
+PASS UART RX/TX echo

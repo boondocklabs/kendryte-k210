@@ -1,0 +1,8 @@
+
+K210 EMBASSY AT SOCKETS
+PASS ASYNC WIFI cancellation/reset recovery
+PASS ASYNC WIFI initialize/scan networks=5 passive=false beats=2167
+PASS ASYNC WIFI join/IPv4/DNS (identifiers redacted)
+FAIL: TCP connect At stats=RxStats { interrupts: 1926, received: 1926, dropped: 0 }
+
+FAIL: WiFi hart=0 panicked at embassy-ken

@@ -1,0 +1,9 @@
+
+K210 READ ONLY FLASH jedec=[c8, 60, 18]
+PASS FLASH identify capacity=16777216 page=256 erase=4096 status=00
+FLASH SFDP signature=[53, 46, 44, 50]
+PASS FLASH blocking boundaries/clock/timeout/recovery
+READY echo: read-only flash diagnostic complete
+ÿK210
+
+PASS UART RX/TX echo

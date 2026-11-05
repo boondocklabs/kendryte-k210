@@ -1,0 +1,261 @@
+
+K210 WATCHDOG RTC PWM TEST reset=ResetCause { watchdog0: false, watchdog1: false, software: false, pin: true }
+PWM bank=0 ch=0 target_hz=100 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=0 load2=0 pad=00b03fde
+PWM bank=0 ch=0 target_hz=100 duty=16384 measured=16383 rises=5 sample_hz=99
+PWM registers ctrl=31 current=19635 load=97500 load2=32500 pad=00b01fbe
+PWM bank=0 ch=0 target_hz=100 duty=32768 measured=32767 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51006 load=64999 load2=65001 pad=80b01fbe
+PWM bank=0 ch=0 target_hz=100 duty=49151 measured=49151 rises=5 sample_hz=99
+PWM registers ctrl=31 current=52135 load=32500 load2=97500 pad=80b01fbe
+PWM bank=0 ch=0 target_hz=100 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=80b0bfde
+PWM bank=0 ch=0 target_hz=1000 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=00b03fde
+PWM bank=0 ch=0 target_hz=1000 duty=16384 measured=16383 rises=50 sample_hz=999
+PWM registers ctrl=31 current=6500 load=9750 load2=3250 pad=00b01fbe
+PWM bank=0 ch=0 target_hz=1000 duty=32768 measured=32766 rises=50 sample_hz=999
+PWM registers ctrl=31 current=3249 load=6500 load2=6500 pad=00b01fbe
+PWM bank=0 ch=0 target_hz=1000 duty=49151 measured=49150 rises=50 sample_hz=999
+PWM registers ctrl=31 current=9749 load=3250 load2=9750 pad=80b01fbe
+PWM bank=0 ch=0 target_hz=1000 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=3250 load2=9750 pad=80b0bfde
+PWM bank=0 ch=1 target_hz=100 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=0 load2=0 pad=00b03fde
+PWM bank=0 ch=1 target_hz=100 duty=16384 measured=16383 rises=5 sample_hz=100
+PWM registers ctrl=31 current=18505 load=97500 load2=32500 pad=00b01fbf
+PWM bank=0 ch=1 target_hz=100 duty=32768 measured=32767 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51007 load=64999 load2=65001 pad=80b01fbf
+PWM bank=0 ch=1 target_hz=100 duty=49151 measured=49151 rises=5 sample_hz=99
+PWM registers ctrl=31 current=52135 load=32500 load2=97500 pad=80b01fbf
+PWM bank=0 ch=1 target_hz=100 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=80b0bfde
+PWM bank=0 ch=1 target_hz=1000 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=00b03fde
+PWM bank=0 ch=1 target_hz=1000 duty=16384 measured=16383 rises=50 sample_hz=1000
+PWM registers ctrl=31 current=5371 load=9750 load2=3250 pad=00b01fbf
+PWM bank=0 ch=1 target_hz=1000 duty=32768 measured=32766 rises=50 sample_hz=999
+PWM registers ctrl=31 current=3249 load=6500 load2=6500 pad=00b01fbf
+PWM bank=0 ch=1 target_hz=1000 duty=49151 measured=49150 rises=50 sample_hz=999
+PWM registers ctrl=31 current=0 load=3250 load2=9750 pad=80b01fbf
+PWM bank=0 ch=1 target_hz=1000 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=3250 load2=9750 pad=80b0bfde
+PWM bank=0 ch=2 target_hz=100 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=0 load2=0 pad=00b03fde
+PWM bank=0 ch=2 target_hz=100 duty=16384 measured=16383 rises=5 sample_hz=99
+PWM registers ctrl=31 current=19635 load=97500 load2=32500 pad=00b01fc0
+PWM bank=0 ch=2 target_hz=100 duty=32768 measured=32768 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51007 load=64999 load2=65001 pad=80b01fc0
+PWM bank=0 ch=2 target_hz=100 duty=49151 measured=49151 rises=5 sample_hz=99
+PWM registers ctrl=31 current=52135 load=32500 load2=97500 pad=80b01fc0
+PWM bank=0 ch=2 target_hz=100 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=80b0bfde
+PWM bank=0 ch=2 target_hz=1000 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=00b03fde
+PWM bank=0 ch=2 target_hz=1000 duty=16384 measured=16383 rises=50 sample_hz=1000
+PWM registers ctrl=31 current=5372 load=9750 load2=3250 pad=00b01fc0
+PWM bank=0 ch=2 target_hz=1000 duty=32768 measured=32766 rises=50 sample_hz=999
+PWM registers ctrl=31 current=3249 load=6500 load2=6500 pad=00b01fc0
+PWM bank=0 ch=2 target_hz=1000 duty=49151 measured=49150 rises=50 sample_hz=999
+PWM registers ctrl=31 current=9749 load=3250 load2=9750 pad=80b01fc0
+PWM bank=0 ch=2 target_hz=1000 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=3250 load2=9750 pad=80b0bfde
+PWM bank=0 ch=3 target_hz=100 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=0 load2=0 pad=00b03fde
+PWM bank=0 ch=3 target_hz=100 duty=16384 measured=16383 rises=5 sample_hz=100
+PWM registers ctrl=31 current=18505 load=97500 load2=32500 pad=00b01fc1
+PWM bank=0 ch=3 target_hz=100 duty=32768 measured=32767 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51007 load=64999 load2=65001 pad=80b01fc1
+PWM bank=0 ch=3 target_hz=100 duty=49151 measured=49151 rises=5 sample_hz=99
+PWM registers ctrl=31 current=52135 load=32500 load2=97500 pad=80b01fc1
+PWM bank=0 ch=3 target_hz=100 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=80b0bfde
+PWM bank=0 ch=3 target_hz=1000 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=00b03fde
+PWM bank=0 ch=3 target_hz=1000 duty=16384 measured=16383 rises=50 sample_hz=1000
+PWM registers ctrl=31 current=5371 load=9750 load2=3250 pad=00b01fc1
+PWM bank=0 ch=3 target_hz=1000 duty=32768 measured=32766 rises=50 sample_hz=999
+PWM registers ctrl=31 current=3249 load=6500 load2=6500 pad=00b01fc1
+PWM bank=0 ch=3 target_hz=1000 duty=49151 measured=49150 rises=50 sample_hz=999
+PWM registers ctrl=31 current=0 load=3250 load2=9750 pad=80b01fc1
+PWM bank=0 ch=3 target_hz=1000 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=3250 load2=9750 pad=80b0bfde
+PWM bank=1 ch=0 target_hz=100 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=0 load2=0 pad=00b03fde
+PWM bank=1 ch=0 target_hz=100 duty=16384 measured=16383 rises=5 sample_hz=100
+PWM registers ctrl=31 current=18506 load=97500 load2=32500 pad=00b01fc2
+PWM bank=1 ch=0 target_hz=100 duty=32768 measured=32767 rises=5 sample_hz=99
+PWM registers ctrl=31 current=52134 load=64999 load2=65001 pad=80b01fc2
+PWM bank=1 ch=0 target_hz=100 duty=49151 measured=49151 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51007 load=32500 load2=97500 pad=80b01fc2
+PWM bank=1 ch=0 target_hz=100 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=80b0bfde
+PWM bank=1 ch=0 target_hz=1000 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=00b03fde
+PWM bank=1 ch=0 target_hz=1000 duty=16384 measured=16383 rises=50 sample_hz=1000
+PWM registers ctrl=31 current=5371 load=9750 load2=3250 pad=00b01fc2
+PWM bank=1 ch=0 target_hz=1000 duty=32768 measured=32767 rises=50 sample_hz=999
+PWM registers ctrl=31 current=3249 load=6500 load2=6500 pad=00b01fc2
+PWM bank=1 ch=0 target_hz=1000 duty=49151 measured=49151 rises=50 sample_hz=1000
+PWM registers ctrl=31 current=8622 load=3250 load2=9750 pad=80b01fc2
+PWM bank=1 ch=0 target_hz=1000 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=3250 load2=9750 pad=80b0bfde
+PWM bank=1 ch=1 target_hz=100 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=0 load2=0 pad=00b03fde
+PWM bank=1 ch=1 target_hz=100 duty=16384 measured=16383 rises=5 sample_hz=100
+PWM registers ctrl=31 current=18506 load=97500 load2=32500 pad=00b01fc3
+PWM bank=1 ch=1 target_hz=100 duty=32768 measured=32767 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51007 load=64999 load2=65001 pad=80b01fc3
+PWM bank=1 ch=1 target_hz=100 duty=49151 measured=49151 rises=5 sample_hz=99
+PWM registers ctrl=31 current=52134 load=32500 load2=97500 pad=80b01fc3
+PWM bank=1 ch=1 target_hz=100 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=80b0bfde
+PWM bank=1 ch=1 target_hz=1000 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=00b03fde
+PWM bank=1 ch=1 target_hz=1000 duty=16384 measured=16383 rises=50 sample_hz=1000
+PWM registers ctrl=31 current=5371 load=9750 load2=3250 pad=00b01fc3
+PWM bank=1 ch=1 target_hz=1000 duty=32768 measured=32767 rises=50 sample_hz=999
+PWM registers ctrl=31 current=3249 load=6500 load2=6500 pad=00b01fc3
+PWM bank=1 ch=1 target_hz=1000 duty=49151 measured=49151 rises=50 sample_hz=999
+PWM registers ctrl=31 current=9749 load=3250 load2=9750 pad=80b01fc3
+PWM bank=1 ch=1 target_hz=1000 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=3250 load2=9750 pad=80b0bfde
+PWM bank=1 ch=2 target_hz=100 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=0 load2=0 pad=00b03fde
+PWM bank=1 ch=2 target_hz=100 duty=16384 measured=16383 rises=5 sample_hz=100
+PWM registers ctrl=31 current=18506 load=97500 load2=32500 pad=00b01fc4
+PWM bank=1 ch=2 target_hz=100 duty=32768 measured=32767 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51006 load=64999 load2=65001 pad=80b01fc4
+PWM bank=1 ch=2 target_hz=100 duty=49151 measured=49151 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51006 load=32500 load2=97500 pad=80b01fc4
+PWM bank=1 ch=2 target_hz=100 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=80b0bfde
+PWM bank=1 ch=2 target_hz=1000 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=00b03fde
+PWM bank=1 ch=2 target_hz=1000 duty=16384 measured=16383 rises=50 sample_hz=999
+PWM registers ctrl=31 current=6500 load=9750 load2=3250 pad=00b01fc4
+PWM bank=1 ch=2 target_hz=1000 duty=32768 measured=32767 rises=50 sample_hz=999
+PWM registers ctrl=31 current=3249 load=6500 load2=6500 pad=00b01fc4
+PWM bank=1 ch=2 target_hz=1000 duty=49151 measured=49151 rises=50 sample_hz=999
+PWM registers ctrl=31 current=9749 load=3250 load2=9750 pad=80b01fc4
+PWM bank=1 ch=2 target_hz=1000 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=3250 load2=9750 pad=80b0bfde
+PWM bank=1 ch=3 target_hz=100 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=0 load2=0 pad=00b03fde
+PWM bank=1 ch=3 target_hz=100 duty=16384 measured=16383 rises=5 sample_hz=99
+PWM registers ctrl=31 current=19635 load=97500 load2=32500 pad=00b01fc5
+PWM bank=1 ch=3 target_hz=100 duty=32768 measured=32767 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51006 load=64999 load2=65001 pad=80b01fc5
+PWM bank=1 ch=3 target_hz=100 duty=49151 measured=49151 rises=5 sample_hz=99
+PWM registers ctrl=31 current=52135 load=32500 load2=97500 pad=80b01fc5
+PWM bank=1 ch=3 target_hz=100 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=80b0bfde
+PWM bank=1 ch=3 target_hz=1000 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=00b03fde
+PWM bank=1 ch=3 target_hz=1000 duty=16384 measured=16383 rises=50 sample_hz=999
+PWM registers ctrl=31 current=6500 load=9750 load2=3250 pad=00b01fc5
+PWM bank=1 ch=3 target_hz=1000 duty=32768 measured=32767 rises=50 sample_hz=999
+PWM registers ctrl=31 current=3249 load=6500 load2=6500 pad=00b01fc5
+PWM bank=1 ch=3 target_hz=1000 duty=49151 measured=49151 rises=50 sample_hz=999
+PWM registers ctrl=31 current=0 load=3250 load2=9750 pad=80b01fc5
+PWM bank=1 ch=3 target_hz=1000 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=3250 load2=9750 pad=80b0bfde
+PWM bank=2 ch=0 target_hz=100 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=0 load2=0 pad=00b03fde
+PWM bank=2 ch=0 target_hz=100 duty=16384 measured=16383 rises=5 sample_hz=100
+PWM registers ctrl=31 current=18507 load=97500 load2=32500 pad=00b01fc6
+PWM bank=2 ch=0 target_hz=100 duty=32768 measured=32768 rises=5 sample_hz=99
+PWM registers ctrl=31 current=52134 load=64999 load2=65001 pad=80b01fc6
+PWM bank=2 ch=0 target_hz=100 duty=49151 measured=49151 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51006 load=32500 load2=97500 pad=80b01fc6
+PWM bank=2 ch=0 target_hz=100 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=80b0bfde
+PWM bank=2 ch=0 target_hz=1000 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=00b03fde
+PWM bank=2 ch=0 target_hz=1000 duty=16384 measured=16383 rises=50 sample_hz=999
+PWM registers ctrl=31 current=6499 load=9750 load2=3250 pad=00b01fc6
+PWM bank=2 ch=0 target_hz=1000 duty=32768 measured=32767 rises=50 sample_hz=999
+PWM registers ctrl=31 current=3250 load=6500 load2=6500 pad=00b01fc6
+PWM bank=2 ch=0 target_hz=1000 duty=49151 measured=49151 rises=50 sample_hz=999
+PWM registers ctrl=31 current=9749 load=3250 load2=9750 pad=80b01fc6
+PWM bank=2 ch=0 target_hz=1000 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=3250 load2=9750 pad=80b0bfde
+PWM bank=2 ch=1 target_hz=100 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=0 load2=0 pad=00b03fde
+PWM bank=2 ch=1 target_hz=100 duty=16384 measured=16383 rises=5 sample_hz=100
+PWM registers ctrl=31 current=18506 load=97500 load2=32500 pad=00b01fc7
+PWM bank=2 ch=1 target_hz=100 duty=32768 measured=32767 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51007 load=64999 load2=65001 pad=80b01fc7
+PWM bank=2 ch=1 target_hz=100 duty=49151 measured=49151 rises=5 sample_hz=99
+PWM registers ctrl=31 current=52135 load=32500 load2=97500 pad=80b01fc7
+PWM bank=2 ch=1 target_hz=100 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=80b0bfde
+PWM bank=2 ch=1 target_hz=1000 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=00b03fde
+PWM bank=2 ch=1 target_hz=1000 duty=16384 measured=16383 rises=50 sample_hz=999
+PWM registers ctrl=31 current=6499 load=9750 load2=3250 pad=00b01fc7
+PWM bank=2 ch=1 target_hz=1000 duty=32768 measured=32767 rises=50 sample_hz=999
+PWM registers ctrl=31 current=3250 load=6500 load2=6500 pad=00b01fc7
+PWM bank=2 ch=1 target_hz=1000 duty=49151 measured=49151 rises=50 sample_hz=999
+PWM registers ctrl=31 current=9749 load=3250 load2=9750 pad=80b01fc7
+PWM bank=2 ch=1 target_hz=1000 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=3250 load2=9750 pad=80b0bfde
+PWM bank=2 ch=2 target_hz=100 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=0 load2=0 pad=00b03fde
+PWM bank=2 ch=2 target_hz=100 duty=16384 measured=16383 rises=5 sample_hz=100
+PWM registers ctrl=31 current=18506 load=97500 load2=32500 pad=00b01fc8
+PWM bank=2 ch=2 target_hz=100 duty=32768 measured=32767 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51006 load=64999 load2=65001 pad=80b01fc8
+PWM bank=2 ch=2 target_hz=100 duty=49151 measured=49151 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51006 load=32500 load2=97500 pad=80b01fc8
+PWM bank=2 ch=2 target_hz=100 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=80b0bfde
+PWM bank=2 ch=2 target_hz=1000 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=00b03fde
+PWM bank=2 ch=2 target_hz=1000 duty=16384 measured=16383 rises=50 sample_hz=999
+PWM registers ctrl=31 current=6500 load=9750 load2=3250 pad=00b01fc8
+PWM bank=2 ch=2 target_hz=1000 duty=32768 measured=32767 rises=50 sample_hz=999
+PWM registers ctrl=31 current=3249 load=6500 load2=6500 pad=00b01fc8
+PWM bank=2 ch=2 target_hz=1000 duty=49151 measured=49151 rises=50 sample_hz=999
+PWM registers ctrl=31 current=9749 load=3250 load2=9750 pad=80b01fc8
+PWM bank=2 ch=2 target_hz=1000 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=3250 load2=9750 pad=80b0bfde
+PWM bank=2 ch=3 target_hz=100 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=0 load2=0 pad=00b03fde
+PWM bank=2 ch=3 target_hz=100 duty=16384 measured=16383 rises=5 sample_hz=100
+PWM registers ctrl=31 current=18506 load=97500 load2=32500 pad=00b01fc9
+PWM bank=2 ch=3 target_hz=100 duty=32768 measured=32767 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51006 load=64999 load2=65001 pad=80b01fc9
+PWM bank=2 ch=3 target_hz=100 duty=49151 measured=49151 rises=5 sample_hz=100
+PWM registers ctrl=31 current=51007 load=32500 load2=97500 pad=80b01fc9
+PWM bank=2 ch=3 target_hz=100 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=80b0bfde
+PWM bank=2 ch=3 target_hz=1000 duty=0 measured=0 rises=0 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=32500 load2=97500 pad=00b03fde
+PWM bank=2 ch=3 target_hz=1000 duty=16384 measured=16383 rises=50 sample_hz=999
+PWM registers ctrl=31 current=6499 load=9750 load2=3250 pad=00b01fc9
+PWM bank=2 ch=3 target_hz=1000 duty=32768 measured=32767 rises=50 sample_hz=999
+PWM registers ctrl=31 current=3249 load=6500 load2=6500 pad=00b01fc9
+PWM bank=2 ch=3 target_hz=1000 duty=49151 measured=49151 rises=50 sample_hz=999
+PWM registers ctrl=31 current=9749 load=3250 load2=9750 pad=80b01fc9
+PWM bank=2 ch=3 target_hz=1000 duty=65535 measured=65535 rises=1 sample_hz=0
+PWM registers ctrl=20 current=4294967295 load=3250 load2=9750 pad=80b0bfde
+PASS PWM all12 frequency/duty/endpoints/disable/pad-reclaim
+RTC rollover DateTime { year: 2024, month: 2, day: 28, hour: 23, minute: 59, second: 59 } -> DateTime { year: 2024, month: 2, day: 29, hour: 0, minute: 0, second: 0 }
+RTC rollover DateTime { year: 1900, month: 2, day: 28, hour: 23, minute: 59, second: 59 } -> DateTime { year: 1900, month: 3, day: 1, hour: 0, minute: 0, second: 0 }
+RTC rollover DateTime { year: 1999, month: 12, day: 31, hour: 23, minute: 59, second: 59 } -> DateTime { year: 2000, month: 1, day: 1, hour: 0, minute: 0, second: 0 }
+RTC rollover DateTime { year: 2099, month: 12, day: 31, hour: 23, minute: 59, second: 59 } -> DateTime { year: 2100, month: 1, day: 1, hour: 0, minute: 0, second: 0 }
+RTC rollover DateTime { year: 2000, month: 12, day: 31, hour: 23, minute: 59, second: 59 } -> DateTime { year: 2001, month: 1, day: 1, hour: 0, minute: 0, second: 0 }
+PASS RTC read/write/leap/nonleap/year-rollover
+WDT0 irq=3 first_us=161320 stage_us=161319
+WDT1 irq=3 first_us=161320 stage_us=161319
+PASS WATCHDOG both feed/IRQ/timing/stop/reset-mode-feed
+PASS RTC mode-switch64 readback
+RTC IRQ configured ctrl=fe000003 reg=7fdfc001
+RTC ticks=1 alarms=1 irq=3
+RTC second ticks delta=2 irqs=5 now=Ok(DateTime { year: 2026, month: 10, day: 31, hour: 12, minute: 1, second: 3 }) ctrl=00000001
+PASS RTC IRQ minute/second/alarm/cancel/mask
+READY echo: system drivers tested; RESET0 or RESET1 deliberately reboots
+ÿK210
+
+PASS UART RX/TX echo

@@ -1,0 +1,6 @@
+
+K210 EMBASSY AT SOCKETS
+PASS ASYNC WIFI initialize/scan networks=11 passive=false beats=1656
+PASS ASYNC WIFI join/IPv4/DNS (identifiers redacted)
+
+FAIL: HAL smoke test panic

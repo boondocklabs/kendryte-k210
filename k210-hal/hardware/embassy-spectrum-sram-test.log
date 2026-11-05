@@ -1,0 +1,19 @@
+
+K210 EMBASSY SPECTRUM BOOT
+
+K210 EMBASSY SPECTRUM cpu=390000000
+ASYNC SPECTRUM frame=1 peak_hz=31 level_db10=0 fps10=263 clips=1 range=-74..9434 apu_irq=1 dma_irq=3 beats=18 idle=22
+ÿPASS EMBASSY spectrum: async microphone + APU + FFT + LCD
+READY echo: Embassy spectrum running
+K210
+
+PASS UART RX/TX echo
+ASYNC SPECTRUM frame=16 peak_hz=31 level_db10=-613 fps10=292 clips=1 range=32..78 apu_irq=16 dma_irq=48 beats=262 idle=324
+ASYNC SPECTRUM frame=32 peak_hz=31 level_db10=-529 fps10=294 clips=1 range=-7..35 apu_irq=32 dma_irq=96 beats=523 idle=649
+ASYNC SPECTRUM frame=48 peak_hz=61 level_db10=-584 fps10=295 clips=1 range=-15..17 apu_irq=48 dma_irq=144 beats=784 idle=974
+ASYNC SPECTRUM frame=64 peak_hz=61 level_db10=-562 fps10=295 clips=1 range=-18..27 apu_irq=64 dma_irq=192 beats=1045 idle=1299
+ASYNC SPECTRUM frame=80 peak_hz=122 level_db10=-570 fps10=296 clips=1 range=-15..21 apu_irq=80 dma_irq=240 beats=1306 idle=1623
+ASYNC SPECTRUM frame=96 peak_hz=427 level_db10=-440 fps10=296 clips=1 range=-184..157 apu_irq=96 dma_irq=288 beats=1567 idle=1941
+ASYNC SPECTRUM frame=112 peak_hz=92 level_db10=-567 fps10=296 clips=1 range=-41..3 apu_irq=112 dma_irq=336 beats=1828 idle=2257
+ASYNC SPECTRUM frame=128 peak_hz=31 level_db10=-521 fps10=296 clips=1 range=-36..21 apu_irq=128 dma_irq=384 beats=2089 idle=2575
+ASYNC SPECTRUM frame=144 peak_hz=31 level_db10=-464 fps10=296 clips=1 range=-65..18 apu_irq=144 dma_irq=432 beats=2350 idle=2896

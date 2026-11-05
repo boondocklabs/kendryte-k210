@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "path": "models/mnist.kmodel",
+      "size": 208072,
+      "sha256": "5ddbc5b623d5e41f0332bea0661885231483cfd8e97983ac3b5c338341a97020",
+      "source": "https://github.com/sipeed/MaixPy-v1_scripts/blob/bf622c9cd1f83c85f3832dfaa7348094422b3419/machine_vision/models/mnist.kmodel",
+      "license": "MIT",
+      "notice": "models/README.md",
+      "license_file": "models/LICENSE-sipeed"
+    },
+    {
+      "path": "models/face.kmodel",
+      "size": 388776,
+      "sha256": "e3c6669f96761e697de71f8f33116747025bc185c5238f7760e4bddc0be23a03",
+      "source": "https://github.com/sipeed/MaixPy-v1_scripts/blob/bf622c9cd1f83c85f3832dfaa7348094422b3419/machine_vision/models/face_model_at_0x300000.kfpkg",
+      "license": "MIT",
+      "notice": "models/README.md",
+      "license_file": "models/LICENSE-sipeed"
+    },
+    {
+      "path": "tests/data/mnist-images.bin",
+      "size": 6272,
+      "sha256": "66c532a3e0b7eda723be653dd98d511b10a78d7d3e5b29271469af530d53b641",
+      "source": "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz",
+      "license": "CC-BY-SA-3.0",
+      "notice": "tests/data/README.md",
+      "license_file": "tests/data/LICENSE-CC-BY-SA-3.0"
+    },
+    {
+      "path": "tests/data/mnist-labels.bin",
+      "size": 8,
+      "sha256": "44d7d19f518a43a5fc79e772b8d9f90fa94834f3f767a38e1dd4d07e917ad6de",
+      "source": "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-labels-idx1-ubyte.gz",
+      "license": "CC-BY-SA-3.0",
+      "notice": "tests/data/README.md",
+      "license_file": "tests/data/LICENSE-CC-BY-SA-3.0"
+    }
+  ]
+}

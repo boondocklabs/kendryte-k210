@@ -1,0 +1,11 @@
+
+E8 roots=240 edges=6720 cpu=390000000 LCD_WR=9750000
+PASS LCD init E8 roots=240 edges=6720 DMA
+READY echo: E8 animation running
+ÿK210
+
+PASS UART RX/TX echo
+E8 frame=30 render_present_us=70715 render_us=54952 present_us=15763
+E8 frame=60 render_present_us=70023 render_us=54260 present_us=15763
+E8 frame=90 render_present_us=70110 render_us=54346 present_us=15763
+E8 frame=120 render_present_us=70470 render_us=54706 present_us=15763

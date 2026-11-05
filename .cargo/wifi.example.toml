@@ -1,0 +1,12 @@
+# Copy to wifi.local.toml (Git-ignored), fill locally, then pass explicitly:
+# cargo --config .cargo/wifi.local.toml build ... --example async_wifi
+[env]
+K210_WIFI_SSID = "YOUR_2_4_GHZ_SSID"
+K210_WIFI_PASSWORD = "YOUR_PASSWORD"
+K210_TCP_ECHO_HOST = "YOUR_ECHO_SERVER_IPV4"
+K210_TCP_ECHO_PORT = "8811"
+
+# Optional async_weather location (defaults shown; no API key needed)
+K210_WEATHER_LOCATION = "Vancouver"
+K210_WEATHER_LATITUDE = "49.2827"
+K210_WEATHER_LONGITUDE = "-123.1207"

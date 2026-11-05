@@ -1,0 +1,34 @@
+
+K210 EMBASSY AT BAUD TEST
+PASS ASYNC WIFI cancellation/reset recovery
+PASS ASYNC WIFI initialize/scan networks=9 passive=false beats=2178
+PASS ASYNC WIFI join/IPv4/DNS (identifiers redacted)
+PASS BAUD handoff requested=460800 actual=460992
+TCP connected cycle=0
+PASS ASYNC WIFI binary TCP echo cycle=0 sizes=1/511/2048/3073 beats=5075
+TCP connected cycle=1
+PASS ASYNC WIFI binary TCP echo cycle=1 sizes=1/511/2048/3073 beats=5346
+TCP connected cycle=2
+PASS ASYNC WIFI binary TCP echo cycle=2 sizes=1/511/2048/3073 beats=5611
+PASS BAUD echo requested=460800 actual=460992 payload_bytes=16899 elapsed_ms=1688 rx_bytes=18834 dropped=0 beats=5611
+PASS BAUD handoff requested=921600 actual=919811
+TCP connected cycle=0
+PASS ASYNC WIFI binary TCP echo cycle=0 sizes=1/511/2048/3073 beats=5896
+TCP connected cycle=1
+PASS ASYNC WIFI binary TCP echo cycle=1 sizes=1/511/2048/3073 beats=6127
+TCP connected cycle=2
+PASS ASYNC WIFI binary TCP echo cycle=2 sizes=1/511/2048/3073 beats=6347
+PASS BAUD echo requested=921600 actual=919811 payload_bytes=16899 elapsed_ms=1382 rx_bytes=18834 dropped=0 beats=6347
+PASS BAUD cancelled handoff and reset to 115200
+PASS BAUD high-speed reset to 115200
+PASS ASYNC WIFI sockets and concurrent timers
+PASS ASYNC WIFI UART2 buffered RX irq=41643 bytes=41643 dropped=0
+READY echo: Embassy AT sockets tested
+ÿK210
+
+PASS UART RX/TX echo
+ASYNC WIFI beats=8033 idle=145348
+ASYNC WIFI beats=8533 idle=145947
+ASYNC WIFI beats=9033 idle=146546
+ASYNC WIFI beats=9533 idle=147145
+ASYNC WIFI beats=10028 idle=147738

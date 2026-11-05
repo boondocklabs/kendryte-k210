@@ -1,0 +1,72 @@
+
+K210 EMBASSY FACE BOOT
+
+K210 EMBASSY FACE CAMERA
+PASS FACE model v3 layers=24 memory=45000 input=320x240x3
+PASS EMBASSY FACE async/blocking model equivalence
+PASS FACE KPU RGB word upload 3840 exact bytes
+PASS FACE KPU multi-load 65536 weights / 3 loads / 76800 exact outputs
+CLOCK cpu=390000000 kpu=390000000
+DISPLAY blue splash sent
+DISPLAY green splash after camera init
+PASS EMBASSY FACE cancelled capture collection
+PASS EMBASSY FACE cancelled inference collection
+PASS FACE resident model 9000 floats bit-identical to reference
+DISPLAY frame=0 word0=00000000 text=ffff0000
+ASYNC IRQ dvp=(2, 2) kpu=68 dma=36 beats=776 idle=850
+RATE fps_x10=71 frames=1
+TIMING capture=60482 convert=2101 infer=25879 decode=31111 draw=600 lcd=15413 us
+ASYNC FACE frame=1 count=0 best=0 input_hash=0b663a5b ms=135
+ÿDISPLAY frame=1 word0=00000000 text=ffff0000
+ASYNC IRQ dvp=(3, 2) kpu=90 dma=45 beats=791 idle=887
+RATE fps_x10=177 frames=1
+TIMING capture=4 convert=2100 infer=18866 decode=2838 draw=599 lcd=15409 us
+ASYNC FACE frame=2 count=0 best=0 input_hash=3edc913c ms=39
+DISPLAY frame=2 word0=00000000 text=ffff0000
+ASYNC IRQ dvp=(4, 3) kpu=112 dma=54 beats=805 idle=923
+RATE fps_x10=179 frames=1
+TIMING capture=4 convert=2098 infer=18857 decode=2832 draw=599 lcd=15408 us
+ASYNC FACE frame=3 count=0 best=0 input_hash=5ed3cc87 ms=39
+PASS FACE pipeline buffer isolation
+PASS EMBASSY FACE live async camera/KPU/LCD
+READY echo: YOLOv2 face camera running
+K210
+
+PASS UART RX/TX echo
+ASYNC IRQ dvp=(31, 30) kpu=706 dma=297 beats=1219 idle=1957
+RATE fps_x10=275 frames=27
+TIMING capture=1875 convert=129 infer=18874 decode=860 draw=598 lcd=12195 us
+ASYNC FACE frame=30 count=0 best=0 input_hash=bd2b9cb1 ms=34
+ASYNC IRQ dvp=(61, 60) kpu=1366 dma=567 beats=1676 idle=3103
+RATE fps_x10=280 frames=30
+TIMING capture=1874 convert=129 infer=18872 decode=860 draw=598 lcd=12194 us
+ASYNC FACE frame=60 count=0 best=0 input_hash=f75dbeab ms=34
+ASYNC IRQ dvp=(91, 90) kpu=2026 dma=837 beats=2133 idle=4249
+RATE fps_x10=280 frames=30
+TIMING capture=1875 convert=129 infer=18874 decode=860 draw=598 lcd=12195 us
+ASYNC FACE frame=90 count=0 best=0 input_hash=affb428d ms=34
+ASYNC IRQ dvp=(121, 120) kpu=2686 dma=1107 beats=2590 idle=5395
+RATE fps_x10=280 frames=30
+TIMING capture=1874 convert=128 infer=18873 decode=863 draw=598 lcd=12194 us
+ASYNC FACE frame=120 count=0 best=0 input_hash=642138bb ms=34
+ASYNC IRQ dvp=(151, 150) kpu=3346 dma=1377 beats=3047 idle=6542
+RATE fps_x10=280 frames=30
+TIMING capture=1876 convert=128 infer=18873 decode=862 draw=597 lcd=12195 us
+ASYNC FACE frame=150 count=0 best=0 input_hash=159bc9c5 ms=34
+ASYNC IRQ dvp=(181, 180) kpu=4006 dma=1647 beats=3504 idle=7689
+RATE fps_x10=280 frames=30
+TIMING capture=1874 convert=129 infer=18874 decode=862 draw=598 lcd=12194 us
+ASYNC FACE frame=180 count=0 best=0 input_hash=c402fe23 ms=34
+ASYNC IRQ dvp=(211, 210) kpu=4666 dma=1917 beats=3961 idle=8836
+RATE fps_x10=280 frames=30
+TIMING capture=1878 convert=128 infer=18873 decode=863 draw=598 lcd=12195 us
+ASYNC FACE frame=210 count=0 best=0 input_hash=c4cedbba ms=34
+ASYNC IRQ dvp=(241, 240) kpu=5326 dma=2187 beats=4418 idle=9983
+RATE fps_x10=280 frames=30
+TIMING capture=1874 convert=129 infer=18871 decode=861 draw=597 lcd=12195 us
+ASYNC FACE frame=240 count=0 best=0 input_hash=0f3997c2 ms=34
+ASYNC IRQ dvp=(271, 270) kpu=5986 dma=2457 beats=4875 idle=11130
+RATE fps_x10=280 frames=30
+TIMING capture=1879 convert=129 infer=18875 decode=862 draw=597 lcd=12195 us
+ASYNC FACE frame=270 count=0 best=0 input_hash=9cfc8db4 ms=34
+HOST FACE frames=240 elapsed_s=8.518 fps=28.17

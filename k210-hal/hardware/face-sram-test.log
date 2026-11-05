@@ -1,0 +1,49 @@
+
+K210 YOLOV2 FACE CAMERA
+PASS FACE model v3 layers=24 memory=45000 input=320x240x3
+PASS FACE KPU RGB word upload 3840 exact bytes
+PASS FACE KPU multi-load 65536 weights / 3 loads / 76800 exact outputs
+CLOCK cpu=390000000 kpu=390000000
+PASS FACE resident model 9000 floats bit-identical to reference
+RATE fps_x10=78 frames=1
+TIMING capture=61377 convert=2207 infer=20324 decode=32337 draw=653 lcd=10249 us
+FACE frame=1 count=0 best=0 input_hash=8355e597 ms=127
+ÿRATE fps_x10=140 frames=1
+TIMING capture=22664 convert=2207 infer=20323 decode=2950 draw=650 lcd=10249 us
+FACE frame=2 count=0 best=0 input_hash=67fe5a79 ms=59
+RATE fps_x10=150 frames=1
+TIMING capture=18237 convert=2207 infer=20318 decode=2948 draw=650 lcd=10248 us
+FACE frame=3 count=0 best=0 input_hash=5e03a16f ms=54
+PASS FACE pipeline buffer isolation
+PASS FACE live camera inference
+READY echo: YOLOv2 face camera running
+K210
+
+PASS UART RX/TX echo
+RATE fps_x10=285 frames=27
+TIMING capture=1767 convert=134 infer=20324 decode=866 draw=649 lcd=10248 us
+FACE frame=30 count=0 best=0 input_hash=f33c59e7 ms=33
+RATE fps_x10=285 frames=30
+TIMING capture=1765 convert=134 infer=20323 decode=869 draw=648 lcd=10248 us
+FACE frame=60 count=0 best=0 input_hash=99a55fb8 ms=33
+RATE fps_x10=285 frames=30
+TIMING capture=1770 convert=134 infer=20322 decode=870 draw=648 lcd=10248 us
+FACE frame=90 count=0 best=0 input_hash=be09b157 ms=33
+RATE fps_x10=285 frames=30
+TIMING capture=1768 convert=134 infer=20324 decode=870 draw=648 lcd=10248 us
+FACE frame=120 count=0 best=0 input_hash=d0be18e4 ms=33
+RATE fps_x10=285 frames=30
+TIMING capture=1771 convert=134 infer=20324 decode=869 draw=648 lcd=10248 us
+FACE frame=150 count=0 best=0 input_hash=14ce13c8 ms=33
+RATE fps_x10=285 frames=30
+TIMING capture=1770 convert=134 infer=20324 decode=869 draw=648 lcd=10248 us
+FACE frame=180 count=0 best=0 input_hash=0fd8fa60 ms=33
+RATE fps_x10=285 frames=30
+TIMING capture=1767 convert=134 infer=20324 decode=866 draw=648 lcd=10248 us
+FACE frame=210 count=0 best=0 input_hash=19605ca0 ms=33
+RATE fps_x10=285 frames=30
+TIMING capture=1770 convert=134 infer=20323 decode=871 draw=648 lcd=10248 us
+FACE frame=240 count=0 best=0 input_hash=b4432594 ms=33
+RATE fps_x10=285 frames=30
+TIMING capture=1768 convert=134 infer=20323 decode=869 draw=648 lcd=10248 us
+FACE frame=270 count=0 best=0 input_hash=cd89c090 ms=33

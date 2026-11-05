@@ -1,0 +1,35 @@
+
+K210 YOLOV2 FACE CAMERA
+PASS FACE model v3 layers=24 memory=45000 input=320x240x3
+PASS FACE KPU RGB word upload 3840 exact bytes
+PASS FACE KPU multi-load 65536 weights / 3 loads / 76800 exact outputs
+CLOCK cpu=390000000 kpu=390000000
+RATE fps_x10=83 frames=1
+TIMING capture=61380 convert=9275 infer=31414 decode=907 draw=619 lcd=15764 us
+FACE frame=1 count=0 best=0 input_hash=68c61769 ms=119
+ÿRATE fps_x10=99 frames=1
+TIMING capture=30629 convert=9276 infer=31407 decode=910 draw=616 lcd=15763 us
+FACE frame=2 count=0 best=0 input_hash=9d2c30be ms=88
+RATE fps_x10=99 frames=1
+TIMING capture=30810 convert=9275 infer=31413 decode=909 draw=616 lcd=15763 us
+FACE frame=3 count=0 best=0 input_hash=83caa2bd ms=88
+PASS FACE live camera inference
+READY echo: YOLOv2 face camera running
+K210
+
+PASS UART RX/TX echo
+RATE fps_x10=143 frames=27
+TIMING capture=11078 convert=9275 infer=31416 decode=909 draw=615 lcd=15763 us
+FACE frame=30 count=0 best=0 input_hash=478f8986 ms=69
+RATE fps_x10=144 frames=30
+TIMING capture=10011 convert=9276 infer=31407 decode=909 draw=615 lcd=15763 us
+FACE frame=60 count=0 best=0 input_hash=1548b021 ms=67
+RATE fps_x10=144 frames=30
+TIMING capture=10008 convert=9275 infer=31411 decode=908 draw=615 lcd=15763 us
+FACE frame=90 count=0 best=0 input_hash=e2b8fdf7 ms=67
+RATE fps_x10=144 frames=30
+TIMING capture=10007 convert=9276 infer=31413 decode=907 draw=615 lcd=15763 us
+FACE frame=120 count=0 best=0 input_hash=13cbeb34 ms=67
+RATE fps_x10=144 frames=30
+TIMING capture=10006 convert=9275 infer=31407 decode=905 draw=616 lcd=15763 us
+FACE frame=150 count=0 best=0 input_hash=ab7ddb7e ms=67

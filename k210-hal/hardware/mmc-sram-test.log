@@ -1,0 +1,10 @@
+
+K210 SPI SD/MMC read-only diagnostic cpu=390000000
+PASS MMC init kind=SdHc blocks=15523840 bytes=7948206080 protected=false
+PASS MMC repeated sector zero and CRC
+PASS MMC consecutive sectors and final sector CRC
+PASS MMC pad ownership and bounds
+READY echo: card contents unchanged
+ÿK210
+
+PASS UART RX/TX echo

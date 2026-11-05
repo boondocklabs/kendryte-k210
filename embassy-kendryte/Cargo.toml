@@ -1,0 +1,103 @@
+[package]
+name = "embassy-kendryte"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.1"
+description = "Experimental Embassy integration for the Kendryte K210"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/boondocklabs/kendryte-k210"
+readme = "README.md"
+publish = false
+
+[dependencies]
+kendryte-k210 = { path = "../k210-hal", version = "0.1.0" }
+embassy-executor = { version = "=0.10.0", default-features = false }
+
+critical-section = { version = "1.2", features = ["restore-state-usize"] }
+embassy-time-driver = { version = "0.2.2", features = ["tick-hz-1_000_000"] }
+embassy-time-queue-utils = "0.3.2"
+
+[dev-dependencies]
+embedded-graphics = "0.8"
+embedded-hal-async = "1.0"
+embassy-time = "0.5.1"
+embedded-io-async = "0.7"
+embedded-hal = "1.0"
+embedded-hal-nb = "1.0"
+static_cell = "2.1"
+embassy-futures = "0.1.2"
+embassy-sync = "0.7.2"
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+serde-json-core = "0.6"
+
+[features]
+default = ["single-hart"]
+# Installs global critical-section, executor pender and time-driver symbols on RV64.
+single-hart = []
+# Overrides single-hart when both are enabled; retains compatibility with all-features.
+dual-hart = []
+hardware-examples = ["single-hart", "kendryte-k210/async"]
+
+[[example]]
+name = "async_blinky"
+required-features = ["hardware-examples"]
+
+[[example]]
+name = "async_uart"
+required-features = ["hardware-examples"]
+
+[[example]]
+name = "async_peripherals"
+required-features = ["hardware-examples"]
+
+[[example]]
+name = "async_accelerators"
+required-features = ["hardware-examples"]
+
+[[example]]
+name = "async_spectrum"
+required-features = ["hardware-examples"]
+
+[[example]]
+name = "async_face"
+required-features = ["hardware-examples"]
+
+[[example]]
+name = "dual_core"
+required-features = ["hardware-examples", "dual-hart"]
+
+[[example]]
+name = "async_wifi"
+required-features = ["hardware-examples"]
+
+[[example]]
+name = "async_weather"
+required-features = ["hardware-examples"]
+
+[[example]]
+name = "async_wifi_baud"
+required-features = ["hardware-examples"]
+
+[[example]]
+name = "async_gpio_i2c"
+required-features = ["hardware-examples"]
+
+[[example]]
+name="async_dw_uart"
+required-features=["hardware-examples"]
+
+[[example]]
+name="async_mmc"
+required-features=["hardware-examples"]
+
+[[example]]
+name="async_sd_lcd"
+required-features=["hardware-examples"]
+
+[[example]]
+name="async_crypto"
+required-features=["hardware-examples"]
+
+[[example]]
+name = "async_flash"
+required-features = ["hardware-examples"]

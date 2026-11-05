@@ -1,0 +1,55 @@
+
+[MAIXPY] Pll0:freq:806000000
+[MAIXPY] Pll1:freq:398666666
+[MAIXPY] Pll2:freq:45066666
+[MAIXPY] cpu:freq:403000000
+[MAIXPY] kpu:freq:398666666
+[MAIXPY] Flash:0xc8:0x17
+[MaixPy] gc heap=0x802ff180-0x8037f180(524288)
+[MaixPy] init end
+
+ __  __              _____  __   __  _____   __     __
+|  \/  |     /\     |_   _| \ \ / / |  __ \  \ \   / /
+| \  / |    /  \      | |    \ V /  | |__) |  \ \_/ /
+| |\/| |   / /\ \     | |     > <   |  ___/    \   /
+| |  | |  / ____ \   _| |_   / . \  | |         | |
+|_|  |_| /_/    \_\ |_____| /_/ \_\ |_|         |_|
+
+Official Site : https://www.sipeed.com
+Wiki          : https://maixpy.sipeed.com
+
+MicroPython v0.6.2-29-g47432e308 on 2021-02-22; Sipeed_M1 with kendryte-k210
+Type "help()" for more information.
+>>> 
+>>> 
+>>> 
+>>> 
+raw REPL; CTRL-B to exit
+>OKIDENTITY (sysname='MaixPy', nodename='MaixPy', release='0.6.2', version='v0.6.2-29-g47432e308 on 2021-02-22', machine='Sipeed_M1 with kendryte-k210')
+FREQUENCIES_MHZ (403, 398)
+SYSCTL_PLL0 0x26f47d0
+SYSCTL_CLK_SEL0 0xf249
+SYSCTL_CLK_EN_CENT 0x3f
+SYSCTL_CLK_EN_PERI 0xecffffff
+DECODED_CPU_HZ 403000000
+UARTHS_DIV 3497
+UARTHS_TXCTRL 0x1
+FPIOA 4 FUNCTION 18 CONFIG 0x80900012
+FPIOA 5 FUNCTION 19 CONFIG 0x1f13
+FPIOA 12 FUNCTION 120 CONFIG 0x78
+FPIOA 13 FUNCTION 120 CONFIG 0x78
+FPIOA 14 FUNCTION 120 CONFIG 0x78
+FPIOA 29 FUNCTION 53 CONFIG 0x921f35
+FPIOA 37 FUNCTION 54 CONFIG 0x921f36
+FPIOA 38 FUNCTION 55 CONFIG 0x921f37
+GPIOHS_INPUT_VAL 0x0
+GPIOHS_INPUT_EN 0x1
+GPIOHS_OUTPUT_EN 0xe0000000
+GPIOHS_OUTPUT_VAL 0xc0000000
+GPIOHS_IOF_EN 0x0
+GPIOHS_OUTPUT_XOR 0x0
+
+[EOT]
+
+[EOT]
+>

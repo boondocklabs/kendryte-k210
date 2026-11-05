@@ -1,0 +1,34 @@
+
+K210 EMBASSY FACE BOOT
+
+K210 EMBASSY FACE CAMERA
+PASS FACE model v3 layers=24 memory=45000 input=320x240x3
+PASS FACE KPU RGB word upload 3840 exact bytes
+PASS FACE KPU multi-load 65536 weights / 3 loads / 76800 exact outputs
+CLOCK cpu=390000000 kpu=390000000
+PASS EMBASSY FACE cancelled capture collection
+PASS EMBASSY FACE cancelled inference collection
+PASS FACE resident model 9000 floats bit-identical to reference
+ASYNC IRQ dvp=(2, 2) kpu=48 dma=17 beats=284 idle=291
+RATE fps_x10=17 frames=1
+TIMING capture=58172 convert=2100 infer=241616 decode=246750 draw=597 lcd=12200 us
+ASYNC FACE frame=1 count=0 best=0 input_hash=86a69496 ms=561
+ÿASYNC IRQ dvp=(3, 3) kpu=71 dma=25 beats=314 idle=320
+RATE fps_x10=37 frames=1
+TIMING capture=3 convert=2099 infer=234609 decode=2824 draw=594 lcd=12191 us
+ASYNC FACE frame=2 count=0 best=0 input_hash=82818663 ms=252
+ASYNC IRQ dvp=(4, 4) kpu=94 dma=33 beats=343 idle=349
+RATE fps_x10=37 frames=1
+TIMING capture=3 convert=2098 infer=234616 decode=2822 draw=594 lcd=12197 us
+ASYNC FACE frame=3 count=0 best=0 input_hash=2041fe01 ms=252
+PASS FACE pipeline buffer isolation
+PASS EMBASSY FACE live async camera/KPU/LCD
+READY echo: YOLOv2 face camera running
+K210
+
+PASS UART RX/TX echo
+ASYNC IRQ dvp=(31, 31) kpu=715 dma=249 beats=1126 idle=1144
+RATE fps_x10=40 frames=27
+TIMING capture=2 convert=128 infer=234609 decode=856 draw=593 lcd=12190 us
+ASYNC FACE frame=30 count=0 best=0 input_hash=a8f5e178 ms=248
+FAIL: live display did not keep updating

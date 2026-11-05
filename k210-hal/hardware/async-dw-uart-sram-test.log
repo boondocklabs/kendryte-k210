@@ -1,0 +1,18 @@
+
+K210 ASYNC DW UART
+PASS ASYNC DW UART1 baud=115200 actual=115180 binary_bytes=16900 irq=19022 dropped=0 line_errors=0 beats=736
+PASS ASYNC DW UART1 baud=460800 actual=460992 binary_bytes=16900 irq=19022 dropped=0 line_errors=0 beats=923
+PASS ASYNC DW UART1 baud=921600 actual=919811 binary_bytes=16900 irq=19022 dropped=0 line_errors=0 beats=1019
+PASS ASYNC DW UART1 overflow=257 retained=1024 recovery/mode/drop
+PASS ASYNC DW UART2 baud=115200 actual=115180 binary_bytes=16900 irq=19022 dropped=0 line_errors=0 beats=1812
+PASS ASYNC DW UART2 baud=460800 actual=460992 binary_bytes=16900 irq=19022 dropped=0 line_errors=0 beats=1999
+PASS ASYNC DW UART2 baud=921600 actual=919811 binary_bytes=16900 irq=19022 dropped=0 line_errors=0 beats=2095
+PASS ASYNC DW UART2 overflow=257 retained=1024 recovery/mode/drop
+PASS ASYNC DW UART3 baud=115200 actual=115180 binary_bytes=16900 irq=19022 dropped=0 line_errors=0 beats=2888
+PASS ASYNC DW UART3 baud=460800 actual=460992 binary_bytes=16900 irq=19022 dropped=0 line_errors=0 beats=3075
+PASS ASYNC DW UART3 baud=921600 actual=919811 binary_bytes=16900 irq=19022 dropped=0 line_errors=0 beats=3171
+PASS ASYNC DW UART3 overflow=257 retained=1024 recovery/mode/drop
+READY echo: async UART1/2/3 tests complete
+ÿK210
+
+PASS UART RX/TX echo

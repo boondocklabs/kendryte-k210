@@ -1,0 +1,16 @@
+
+K210 M1W ESP8285 cpu=390000000
+ESP AT+GMR
+ESP AT version:1.6.2.0(Apr 13 2018 11:10:59)
+ESP SDK version:2.2.1(6ab97e9)
+ESP compile time:Jun  7 2018 19:34:26
+ESP Bin version(Wroom 02):1.6.2
+PASS WIFI firmware
+PASS WIFI station/TCP setup passive=false
+PASS WIFI scan networks=7 (identifiers redacted)
+PASS WIFI hardware reset and reinitialize
+PASS WIFI exclusive UART/pad ownership
+READY echo: ESP8285 initialized
+ÿK210
+
+PASS UART RX/TX echo

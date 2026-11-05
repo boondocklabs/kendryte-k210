@@ -1,0 +1,9 @@
+[workspace]
+members = ["k210-hal", "embassy-kendryte"]
+default-members = ["k210-hal"]
+resolver = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3

@@ -1,0 +1,15 @@
+
+K210 EMBASSY WEATHER
+PASS WEATHER API HTTP/JSON update=1 temp_c=9.4 code=3 beats=3760 rx=1478 dropped=0
+PASS WEATHER LCD async DMA
+READY echo: live weather on LCD
+ÿWEATHER live updates=1 beats=3761 next_s=600
+K210
+WEATHER live updates=1 beats=4262 next_s=598
+
+PASS UART RX/TX echo
+WEATHER live updates=1 beats=4763 next_s=597
+WEATHER live updates=1 beats=5264 next_s=596
+WEATHER live updates=1 beats=5765 next_s=595
+WEATHER live updates=1 beats=6266 next_s=594
+WEATHER live updates=1 beats=6767 next_s=593

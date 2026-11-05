@@ -1,0 +1,11 @@
+
+K210 ASYNC MMC READ ONLY
+PASS ASYNC MMC init kind=SdHc blocks=15523840 bytes=7948206080 protected=false
+PASS ASYNC MMC repeated64/consecutive/final-sector CRC DMA irq=3802 beats=65
+PASS ASYNC MMC CMD18/CMD12 compare16/end/cancel/recovery
+PASS ASYNC MMC cancellation/bounds/CS/DMA/reinitialize
+PASS ASYNC MMC stalled-transfer timeout/recovery
+READY echo: async SD/MMC read-only test complete; contents unchanged
+ÿK210
+
+PASS UART RX/TX echo

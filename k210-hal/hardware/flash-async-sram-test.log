@@ -1,0 +1,21 @@
+PASS ASYNC FLASH identify jedec=[c8, 60, 18] capacity=16777216 SFDP=true
+PASS ASYNC FLASH boundaries/cancel/IRQ recovery hz=1000000 beats=94 irq=40
+PASS ASYNC FLASH boundaries/cancel/IRQ recovery hz=9750000 beats=107 irq=80
+PASS ASYNC FLASH boundaries/cancel/IRQ recovery hz=24375000 beats=115 irq=120
+PASS ASYNC FLASH Blocking/Async reuse
+FLASH live pass=1 bytes=1048576 kib_s=2370 us=431998 hz=24375000 beats=548 irq=2682
+PASS ASYNC FLASH 1MiB integrity/timers
+READY echo: read-only flash DMA running
+ÿFLASH live pass=2 bytes=1048576 kib_s=2370 us=432004 hz=24375000 beats=812 irq=3194
+K210
+
+PASS UART RX/TX echo
+FLASH live pass=3 bytes=1048576 kib_s=2370 us=432001 hz=24375000 beats=1076 irq=3706
+FLASH live pass=4 bytes=1048576 kib_s=2370 us=432001 hz=24375000 beats=1340 irq=4218
+FLASH live pass=5 bytes=1048576 kib_s=2370 us=432000 hz=24375000 beats=1604 irq=4730
+FLASH live pass=6 bytes=1048576 kib_s=2370 us=431999 hz=24375000 beats=1868 irq=5242
+FLASH live pass=7 bytes=1048576 kib_s=2370 us=431999 hz=24375000 beats=2132 irq=5754
+FLASH live pass=8 bytes=1048576 kib_s=2370 us=432000 hz=24375000 beats=2396 irq=6266
+FLASH live pass=9 bytes=1048576 kib_s=2370 us=432000 hz=24375000 beats=2660 irq=6778
+FLASH live pass=10 bytes=1048576 kib_s=2370 us=432000 hz=24375000 beats=2924 irq=7290
+FLASH live pass=11 bytes=1048576 kib_s=2370 us=431999 hz=24375000 beats=3188 irq=7802

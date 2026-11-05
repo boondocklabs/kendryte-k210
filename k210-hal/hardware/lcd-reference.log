@@ -1,0 +1,46 @@
+
+[MAIXPY] Pll0:freq:806000000
+[MAIXPY] Pll1:freq:398666666
+[MAIXPY] Pll2:freq:45066666
+[MAIXPY] cpu:freq:403000000
+[MAIXPY] kpu:freq:398666666
+[MAIXPY] Flash:0xc8:0x17
+[MaixPy] gc heap=0x802ff180-0x8037f180(524288)
+[MaixPy] init end
+
+ __  __              _____  __   __  _____   __     __
+|  \/  |     /\     |_   _| \ \ / / |  __ \  \ \   / /
+| \  / |    /  \      | |    \ V /  | |__) |  \ \_/ /
+| |\/| |   / /\ \     | |     > <   |  ___/    \   /
+| |  | |  / ____ \   _| |_   / . \  | |         | |
+|_|  |_| /_/    \_\ |_____| /_/ \_\ |_|         |_|
+
+Official Site : https://www.sipeed.com
+Wiki          : https://maixpy.sipeed.com
+
+MicroPython v0.6.2-29-g47432e308 on 2021-02-22; Sipeed_M1 with kendryte-k210
+Type "help()" for more information.
+>>> 
+>>> 
+>>> 
+>>> 
+raw REPL; CTRL-B to exit
+>OKLCD_SIZE 320 240
+REGISTER 0x50440008 0x26f47d0
+REGISTER 0x50440020 0xf249
+REGISTER 0x5044003c 0x0
+REGISTER 0x50440054 0x500
+REGISTER 0x5044006c 0xc0
+REGISTER 0x52000000 0x7f0100
+REGISTER 0x52000014 0x1a
+REGISTER 0x520000f4 0x22
+REGISTER 0x52000118 0x0
+LCD_PAD 36 0x1f0f
+LCD_PAD 37 0x921f36
+LCD_PAD 38 0x921f37
+LCD_PAD 39 0x1f11
+
+[EOT]
+
+[EOT]
+>

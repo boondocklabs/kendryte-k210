@@ -1,0 +1,24 @@
+
+K210 KPU TEST cpu=390000000
+KPU clock=26000000
+PASS KPU tensor layout widths=8,16,17,32,33,65 channels=5
+KPU launching identity
+KPU identity first=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+PASS KPU pointwise identity 64 pixels
+PASS KPU pointwise two-channel multiply
+PASS KPU spatial 3x3 center tap
+PASS KPU max-pool 2x2
+KPU testing channel packing width=8
+KPU testing channel packing width=17
+KPU testing channel packing width=33
+KPU testing channel packing width=72
+PASS KPU convolution channel packing widths=8,17,33,72
+PASS KPU 3x3 sum and zero padding
+PASS KPU depthwise 3x3 two channels
+PASS KPU signed batchnorm quantization and activation clamp
+PASS KPU average and 4x4 pooling
+PASS KPU timeout poisons driver
+READY echo: KPU numerical tests complete
+ÿK210
+
+PASS UART RX/TX echo
