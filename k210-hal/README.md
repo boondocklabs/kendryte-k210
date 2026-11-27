@@ -36,7 +36,8 @@ provides GPIO, serial, SPI, I2C, interrupts/timers, LCD display, GC0328 camera c
 
 SPI2 slave, quad/XIP flash, I2C target/10-bit modes, general-purpose DMA, ordinary GPIO, arbitrary PLL
 reprogramming, other accelerators, and a general-purpose startup runtime are not implemented yet.
-A minimal SRAM startup and a direct trap-entry example are included for the Maix Dock.
+A minimal SRAM startup that can also be loaded by the flash boot ROM, and a direct
+trap-entry example, are included for the Maix Dock.
 Application trap dispatch and synchronized ISR state remain runtime responsibilities.
 The PAC is re-exported as `pac` for peripherals outside this HAL's coverage.
 
@@ -672,8 +673,8 @@ must match the board, and clocks must remain stable after discovery.
 The `maix_dock` example is a complete SRAM-bootable test image with a small
 machine-mode startup, hart parking, stack, BSS initialization, and linker script.
 It uses IO12 for the onboard LED and IO4/IO5 for the USB serial console.
-This startup is scoped to ROM UART loading. Flash boot is not supplied; the
-interrupt example adds its own trap adapter.
+The same startup works when the K210 boot ROM copies a firmware image from SPI3
+flash into SRAM. The interrupt example adds its own trap adapter.
 
 ```sh
 rustup show # installs the pinned toolchain, components and RISC-V target
@@ -689,8 +690,77 @@ The runner always selects SRAM mode, captures the same serial connection used
 by the loader, checks the smoke-test results, and verifies a UART echo. It does
 not write SPI flash. Opening or closing this board's CH340 serial port can reset
 it; reset or power-cycle restores the installed MaixPy firmware.
+The Rust `kprog` can also upload an ELF to SRAM and wait for its ready message,
+without invoking the flash writer. Install it from the workspace root with
+`cargo install --locked --path kprog` first:
+
+```sh
+kprog sram \
+  --port /dev/cu.usbserial-YOUR-PORT \
+  --firmware ../target/riscv64imac-unknown-none-elf/release/examples/maix_dock \
+  --echo K210
+```
+
+Cargo can build and run a board example through the same SRAM uploader. On
+first use, `kprog` prompts for a serial port and saves the selection:
+
+```sh
+cargo run --locked --release \
+  --features hardware-examples --example maix_dock_spectrum \
+  --target riscv64imac-unknown-none-elf
+```
+
+Use `kprog port set DEVICE`, `port show`, or `port clear` to manage that choice.
+`--port` or `KPROG_PORT` overrides it. Set `KPROG_EXPECT` and `KPROG_ECHO` to
+customize the UART readiness and echo checks. This target runner is configured
+in `.cargo/config.toml`.
+
 The test temporarily takes over GPIOHS and the LED; run it with external GPIO
 loads disconnected. No jumper wires are needed for the onboard tests.
+
+### Boot from SPI flash
+
+The commands below assume `kprog` is installed and on your `PATH`; see its
+[CLI guide](../kprog/README.md).
+
+The Rust host tool loads a temporary Rust flasher into SRAM using the K210 ROM
+UART protocol. That flasher uses `flash::Spi3` to erase, program and read back
+the boot image. The host tool converts the application ELF, adds the K210 ROM
+header and SHA-256 trailer, and checks the final flash CRC. Neither part uses
+Python or `kflash`.
+
+```sh
+cargo build --locked --release --features hardware-examples \
+  --example maix_dock \
+  --target riscv64imac-unknown-none-elf
+kprog flash \
+  --port /dev/cu.usbserial-YOUR-PORT \
+  --firmware ../target/riscv64imac-unknown-none-elf/release/examples/maix_dock \
+  --expect 'READY echo:'
+```
+
+`kprog` bundles the validated SRAM flash loader. Pass `--loader PATH` to test a
+newly built loader ELF instead.
+
+The Maix Dock USB bridge's DTR/RTS lines select ISP mode automatically. Add
+`--manual-isp` after the loader path if your wiring requires you to enter ISP
+mode yourself. The tool writes only the sectors covering this image, starting
+at flash offset zero. This replaces installed firmware, including
+MaixPy on a stock board. Save anything needed from that firmware or its
+filesystem first. The example then starts after reset or power-on with IO16
+in its normal flash-boot state. It still executes entirely from SRAM, so the
+HAL's `flash::Spi3` ownership rule remains valid. This path has been checked
+with a flash read-back CRC and a successful reset into the live LCD spectrum
+example on one Maix Dock. See the [flash validation record](hardware/flash-validation.md).
+
+To reset a running Maix Dock through its USB bridge without uploading anything:
+
+```sh
+kprog reset --port /dev/cu.usbserial-YOUR-PORT
+```
+
+This pulses the board reset line and leaves IO16 in flash-boot mode. A board
+without the Maix Dock DTR/RTS wiring needs its own reset method.
 
 The attached Maix Dock passed GPIO allocation/latch/direction/reclamation,
 cycle-delay comparison against CLINT, UART flush, and RX/TX echo. The ROM loader
@@ -1457,8 +1527,9 @@ respective `embedded-storage` ReadNorFlash/NorFlash traits with read/write size
 The examples below are **flash-array read-only**: no WREN, page program, erase
 or protection changes. They clock read-status commands to test TX and the
 async example uses WRDI to clear only the volatile write-enable latch.
-Existing MaixPy and filesystem contents are preserved. Program/erase logic is
-tested with a host NOR model, not destructively tested on the installed chip.
+These diagnostics preserve whatever firmware and filesystem is installed.
+Program/erase logic was also tested with a host NOR model, and a separate
+`kprog flash` run programmed a boot image on the board.
 Commands below run from the workspace root:
 
 ```sh

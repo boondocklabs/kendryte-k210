@@ -1,5 +1,6 @@
 /target/
 /dist/
+/RELEASING.md
 .venv/
 venv/
 __pycache__/

@@ -119,5 +119,9 @@ name = "maix_dock_flash"
 required-features = ["hardware-examples"]
 
 [[example]]
+name = "maix_dock_flash_loader"
+required-features = ["hardware-examples"]
+
+[[example]]
 name = "maix_dock_e8"
 required-features = ["hardware-examples"]

@@ -1,4 +1,4 @@
-//! SRAM-bootable Maix Dock smoke test. Does not write flash.
+//! Maix Dock smoke test; boots from ROM UART or a K210 flash image copied to SRAM.
 #![cfg_attr(target_arch = "riscv64", no_std)]
 #![cfg_attr(target_arch = "riscv64", no_main)]
 

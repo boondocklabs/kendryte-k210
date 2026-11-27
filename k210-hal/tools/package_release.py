@@ -58,7 +58,7 @@ def package():
         'git_revision': git('rev-parse', '--verify', 'HEAD'),
         'dirty': bool(git('status', '--porcelain')),
         'rustc': subprocess.check_output([os.environ.get('RUSTC', 'rustc'), '-Vv'], cwd=ROOT, text=True),
-        'board': 'Sipeed Maix Dock', 'boot': 'SRAM only; flash boot not supported',
+        'board': 'Sipeed Maix Dock', 'boot': 'bundled ELFs use SRAM loading; flash boot is supported through kprog',
         'hardware_retested': False,
     }
     entries['BUILD-INFO.json'] = (json.dumps(build, indent=2) + '\n').encode()

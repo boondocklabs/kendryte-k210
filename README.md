@@ -9,6 +9,7 @@ register-level access and adds peripheral drivers and board support on top.
 | --- | --- |
 | [`kendryte-k210`](k210-hal/README.md) | HAL with blocking APIs, optional async peripherals and SPI3 NOR flash, board examples, assets and tools. The package/import name remains `kendryte-k210` / `kendryte_k210`. |
 | [`embassy-kendryte`](embassy-kendryte/README.md) | Experimental single/dual-hart Embassy executors, CLINT time driver and runtime examples using the HAL. |
+| [`kprog`](kprog/README.md) | Installable Rust host uploader for SRAM and flash boot, paired with a temporary Rust SRAM flasher. |
 
 ## HAL hardware support
 
@@ -37,7 +38,7 @@ per-module details and current limitations. Hardware validation reflects one
 Maix Dock, not every K210 board.
 
 The HAL is the default workspace member. Existing HAL-only Cargo commands can
-run from the workspace root; add `--workspace` to check both crates. Build output
+run from the workspace root; add `--workspace` to check all crates. Build output
 and the shared lockfile live at the workspace root. Release profiles and the
 firmware toolchain/target flags also live here. The HAL includes matching
 standalone build configuration for its source package.
@@ -50,7 +51,9 @@ cargo build --locked -p kendryte-k210 --release --all-features --examples --targ
 cargo check --locked -p embassy-kendryte --target riscv64imac-unknown-none-elf
 ```
 
-For board setup and peripheral APIs, see the [HAL documentation](k210-hal/README.md).
+For board setup, flash boot and peripheral APIs, see the [HAL documentation](k210-hal/README.md).
+After installing `kprog`, `cargo run --target riscv64imac-unknown-none-elf`
+uses it to load examples into SRAM; first use prompts for and saves the serial port.
 Its runner, asset and release tools now live in `k210-hal/tools`.
 The [Embassy integration notes](embassy-kendryte/README.md) describe the current
 limits and next steps. See [contributing](CONTRIBUTING.md) and

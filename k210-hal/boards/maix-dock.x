@@ -1,4 +1,4 @@
-/* SRAM-only smoke test. The ROM UART loader starts at 0x80000000. */
+/* K210 ROM UART and SPI flash boot both copy firmware to 0x80000000. */
 OUTPUT_ARCH(riscv)
 ENTRY(_start)
 MEMORY { RAM (rwx) : ORIGIN = 0x80000000, LENGTH = 0x480000

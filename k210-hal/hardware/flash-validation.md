@@ -1,9 +1,10 @@
 # SPI3 NOR flash validation — Maix Dock M1W
 
-Tested 2026-10-31 on the existing USB connection, at the boot 390 MHz CPU
-setting. All firmware was loaded into SRAM. The installed MaixPy and flash
-filesystem were preserved: no flash-array write, program, erase, unlock,
-status-register write or reset-chip command was issued by either diagnostic.
+The read-only diagnostics were tested 2026-10-31 on the existing USB connection,
+at the boot 390 MHz CPU setting. All diagnostic firmware was loaded into SRAM.
+Those runs preserved the installed MaixPy and flash filesystem: neither
+diagnostic issued an array write, program, or erase command. A separate flash
+boot write was tested on 2026-11-27, as recorded below.
 
 ## Driver scope
 
@@ -80,10 +81,31 @@ Blocking ELF SHA-256:
 Single-hart Embassy ELF SHA-256:
 `48ec347934bd193dcfeb638af6a1b990bce4660bd41948b673caed7b738421df`.
 
+## Flash boot write — 2026-11-27
+
+The Rust `kprog flash` host tool loaded `maix_dock_flash_loader` into SRAM over
+ROM UART, then programmed the live LCD spectrum example to SPI3 flash offset
+zero. The application payload was 39,960 bytes; the K210 ROM image was 39,997
+bytes including its header and SHA-256 trailer. The SRAM loader erased and
+verified the ten 4 KiB sectors covering the image, programmed pages through the
+blocking `flash::Flash` driver, and read the full image back for a host-matched
+CRC32. The host reset the board into flash boot and observed
+`PASS LIVE spectrum: microphone + APU + hardware FFT + LCD` and
+`READY echo: live spectrum running` over UART. This replaced the previous
+MaixPy boot firmware in those sectors. No backup was made.
+
+Three initial attempts stopped before erase because a stray `0xff` byte preceded
+the SRAM loader's `KFL1` image header. A read-only flash diagnostic after the
+first failure still passed its nonblank boot reference and reported status 00.
+The loader now synchronizes on the header magic and reports stage-specific
+errors. The subsequent write, read-back verification and flash boot succeeded.
+This validates one board and one image; power-cycle boot and async mutation
+were not tested in this run.
+
 ## Mutation validation and limits
 
-**Program and erase were tested against a host NOR model, not destructively
-on the installed chip.** The model checks page splitting, WREN/WEL sequencing,
+The blocking path's erase and program operations were exercised on the board as
+described above. The host NOR model additionally checks page splitting, WREN/WEL sequencing,
 complete-input 0-to-1 preflight, protection/CMP rejection, sector alignment,
 read-back verification, busy polling, bounds and storage-trait operation.
 Injected bus errors, denied WREN, failed verification, busy timeouts and
@@ -94,7 +116,7 @@ automatically retry or erase. Cancelled reads remain usable.
 The driver never erases implicitly. A failed/cancelled mutation may have changed
 a prefix; `recover()` cannot undo it. Storage layout and reserved firmware /
 filesystem ranges are application responsibilities. There is no assumed spare
-sector on this board, which is why hardware diagnostics do not issue mutations.
+sector on this board, so the earlier diagnostic examples remain read-only.
 
 ## Software checks and reproduction
 
@@ -107,7 +129,8 @@ releases require Rust 1.87. Existing F/D target-feature notices remain.
 
 Use the commands in [the HAL guide](../README.md#spi3-nor-flash) or
 [Embassy example guide](../../embassy-kendryte/README.md#read-only-flash-dma-example).
-Both runner modes force `sram=True`; neither invokes a flash uploader.
+Both diagnostic runner modes force `sram=True`; neither invokes a flash uploader.
+The separate boot write used `kprog flash`.
 
 Primary references: [Kendryte SPI driver](https://github.com/kendryte/kendryte-standalone-sdk/blob/develop/lib/drivers/spi.c)
 for SPI3 layout/EEPROM receive/DMA routing,

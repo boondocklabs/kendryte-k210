@@ -1,0 +1,26 @@
+[package]
+name = "kprog"
+version = "0.1.0"
+edition = "2021"
+description = "Kendryte K210 UART SRAM uploader, flash programmer, and reset tool"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/boondocklabs/kendryte-k210"
+homepage = "https://github.com/boondocklabs/kendryte-k210"
+keywords = ["k210", "kendryte", "flash", "uart", "embedded"]
+categories = ["command-line-utilities", "embedded", "development-tools"]
+include = ["src/**", "assets/**", "build.rs", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE-*"]
+
+[[bin]]
+name = "kprog"
+path = "src/main.rs"
+
+[dependencies]
+serialport = { version = "=4.10.1", default-features = false }
+sha2 = "=0.10.9"
+clap = { version = "=4.6.9", features = ["derive"] }
+indicatif = "=0.17.11"
+directories = "=6.0.0"
+
+[build-dependencies]
+sha2 = "=0.10.9"

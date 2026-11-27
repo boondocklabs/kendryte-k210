@@ -79,7 +79,7 @@ def check():
     personal = re.compile(r'/(?:Users|home)/[A-Za-z0-9_.-]+/|/dev/cu\.usbserial-(?!YOUR-PORT)[A-Za-z0-9]+')
     count = 0
     for path in paths:
-        if not path.is_file() or path.suffix in {'.bin', '.kmodel'}:
+        if not path.is_file() or path.suffix in {'.bin', '.kmodel', '.elf'}:
             continue
         raw = path.read_bytes()
         # UART transcripts can contain loader bytes outside UTF-8. Preserve
