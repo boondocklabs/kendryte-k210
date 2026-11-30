@@ -1,4 +1,5 @@
-//! Standard 1-1-1 SPI NOR flash. No implicit erase, unlock, chip erase or XIP.
+//! Standard 1-1-1 SPI NOR flash, with a separate blocking 1-1-4 SPI3 read.
+//! No implicit erase, unlock, chip erase or XIP.
 //! Winbond W25Q / GigaDevice GD25Q/GD25LQ, 1–16 MiB, 24-bit addressing.
 //! Mutations are verified and latch a fault until recovery on error/cancellation.
 use crate::mode::{Blocking, Mode};
@@ -7,7 +8,7 @@ use embedded_hal::delay::DelayNs;
 #[cfg(feature = "async")]
 use {crate::mode::Async, embedded_hal_async::delay::DelayNs as AsyncDelay};
 mod spi3;
-pub use spi3::{Spi3, Spi3Error};
+pub use spi3::{Spi3, Spi3Error, DEFAULT_QUAD_READ_HZ};
 pub const PAGE_SIZE: usize = 256;
 pub const ERASE_SIZE: usize = 4096;
 pub(crate) const READ_CHUNK: usize = 4096;

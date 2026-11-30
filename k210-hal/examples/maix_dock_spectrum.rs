@@ -1,4 +1,8 @@
-//! Live microphone -> APU -> hardware FFT -> LCD spectrum, SRAM boot only.
+//! Live microphone -> APU -> hardware FFT -> LCD spectrum.
+//! Run with `cargo run --release --features hardware-examples --example
+//! maix_dock_spectrum --target riscv64imac-unknown-none-elf`; the Cargo target
+//! runner expects the installed `kprog` binary on `PATH`.
+//! For an XIP flash boot, see the instructions in `hardware/flash-validation.md`.
 #![cfg_attr(target_arch = "riscv64", no_std)]
 #![cfg_attr(target_arch = "riscv64", no_main)]
 #[cfg(not(target_arch = "riscv64"))]

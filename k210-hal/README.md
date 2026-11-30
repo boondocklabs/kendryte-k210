@@ -1470,7 +1470,7 @@ for vectors, cancellation checks and measured performance.
 bounded status polling, byte reads, page-split programming and verified 4 KiB
 sector erases. It supports Winbond W25Q and GigaDevice GD25Q/GD25LQ IDs with
 1–16 MiB density, 256-byte pages and 24-bit addressing. Other IDs are rejected;
-there is no automatic geometry guess, quad mode, XIP, four-byte addressing,
+there is no automatic geometry guess, quad program mode, XIP, four-byte addressing,
 chip erase or automatic protection removal. SFDP is exposed as raw bytes and
 does not configure geometry. The board tested as C8 60 18, 16 MiB GD25LQ family.
 
@@ -1479,6 +1479,29 @@ Its register layout differs from SPI0/1. Construction is unsafe because both
 harts must execute from SRAM or be parked, with no active XIP access or borrowed
 flash-mapped memory. Release/Drop stops the controller but does not restore its
 inherited XIP configuration. CPU and other peripheral clocks remain unchanged.
+
+The blocking `Spi3::read_quad(offset, out)` method uses `0x6B` quad-output
+reads at a default requested clock of **65 MHz**. It checks the flash Quad
+Enable bit, splits longer reads into 16-byte chunks to stay within the RX
+FIFO, and restores the ordinary SPI configuration afterward. The default
+produced 65 MHz on the tested Maix Dock. The ordinary `Flash` methods and
+async transport remain single-line.
+
+The read-only `maix_dock_qspi` SRAM example compares quad-output reads against
+ordinary `0x03` reads at three offsets. It also sweeps SPI3 clock dividers
+directly. On the tested Maix Dock, 768 repeated 16-byte comparisons passed at **97.5 MHz**
+with receiver sample delays 1–3. Delay 0 and 4–8 produced mismatches at that
+rate. The short reads fit the RX FIFO; longer polling reads overran it above
+9.75 MHz, so sustained high-speed reads need DMA. A 256-byte read through
+`Spi3::read_quad` passed at its 65 MHz default. This does not test XIP.
+
+```sh
+cargo build --locked -p kendryte-k210 --release --features hardware-examples \
+  --example maix_dock_qspi --target riscv64imac-unknown-none-elf
+kprog sram --port /dev/cu.usbserial-YOUR-PORT \
+  --firmware target/riscv64imac-unknown-none-elf/release/examples/maix_dock_qspi \
+  --expect 'READY echo:' --echo K210
+```
 
 ```rust,no_run
 use kendryte_k210::{clock::{Clocks,Hertz},delay::Delay,flash::{Flash,Spi3},pac};

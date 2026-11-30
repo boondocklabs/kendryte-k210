@@ -13,7 +13,7 @@ feature. Both implement their corresponding embedded-storage ReadNorFlash and
 NorFlash traits. The supported JEDEC table covers W25Q/GD25Q/GD25LQ-style IDs
 with 1–16 MiB density, 256-byte pages, 4 KiB erase and 24-bit addresses. Unknown
 IDs and larger densities are rejected. SFDP is available for raw inspection;
-geometry is not guessed from incomplete SFDP tables. No quad, XIP, chip erase,
+geometry is not guessed from incomplete SFDP tables. No quad writes, XIP, chip erase,
 4-byte addressing, suspend/resume or automatic protection removal is provided.
 
 `Spi3` owns the fixed flash bus and CS0, separate from FPIOA/SPI0/DVP. Its
@@ -35,6 +35,27 @@ The chip returned JEDEC **C8 60 18**, a **16 MiB GD25LQ128-family** device;
 the exact revision suffix was not determined. SFDP returned its expected
 `SFDP` signature. Initial status was 00. No unique-ID command or raw flash
 contents were printed or saved.
+
+## Quad-output read — 2026-11-27
+
+The `maix_dock_qspi` diagnostic was uploaded to SRAM with `kprog sram` and
+ran entirely from SRAM. It read status registers 1 and 2 as `00` and `02`,
+respectively, so the flash Quad Enable bit was already set. The SPI3 source
+was 390 MHz, and its highest even-divider rate below the K210's stated 100 MHz
+limit was **97.5 MHz** (divider 4). At that rate, the read-only `0x6B` 1-1-4
+Quad Output Fast Read matched ordinary `0x03` reads for 768 repeated 16-byte
+samples across offsets 0, `0xf0` and `0x1000` with receiver sample delays
+1, 2 and 3. Delays 0 and 4–8 mismatched at 97.5 MHz. Every tested rate from
+9.75 through 65 MHz passed with delay 0. The host verified a UART echo.
+
+An earlier 256-byte polling test passed at 9.75 MHz but overran SPI3's RX FIFO
+at 13 MHz and above. Thus 97.5 MHz is the highest verified *clock rate for
+short reads* on this board, not a verified sustained-read throughput. Longer
+high-speed reads need DMA. The blocking `Spi3::read_quad` method uses a 65 MHz
+default with 16-byte chunks: its 256-byte read matched the single-line
+reference, and a normal SPI read still worked afterward. No XIP or quad
+program operation was tested. No flash data or status registers were written
+by this diagnostic.
 
 The [blocking transcript](flash-blocking-sram-test.log) passes:
 
@@ -101,6 +122,60 @@ The loader now synchronizes on the header magic and reports stage-specific
 errors. The subsequent write, read-back verification and flash boot succeeded.
 This validates one board and one image; power-cycle boot and async mutation
 were not tested in this run.
+
+## SPI3 execute in place — 2026-11-28
+
+With SYSCTL PERI bit 15 set (register 0x50440058), the SPI3 window at
+0x54000000 maps flash offset zero. Clearing the bit restores register access.
+The earlier 0x55000000 probe ran with this bit clear and read CTRLR0.
+The mux bit is defined in the [Kendryte SDK SYSCTL header](https://raw.githubusercontent.com/kendryte/kendryte-standalone-sdk/develop/lib/drivers/include/sysctl.h),
+and the [U-Boot direct map proposal](https://lists.denx.de/pipermail/u-boot/2021-February/440104.html)
+uses the controller base as the flash window.
+
+On the Maix Dock, 32 bytes read as aligned 32-bit XIP words matched ordinary
+SPI reads after reversing the bytes within each word. This was tested at
+9.75 MHz with the 0x6B quad-output read opcode and eight dummy cycles.
+The existing flash bytes at offset 0x1cc appeared as word 0x06008082 in the
+XIP window. A jump to 0x540001cc fetched and executed the compressed RISC-V
+return instruction (0x8082), returned to SRAM, and passed the UART echo.
+The test used existing flash contents and performed no erase or program.
+This verifies a direct instruction fetch on this board. An entire application
+linked for XIP has yet to be tested.
+
+Reproduce with `cargo run -p kendryte-k210 --release --features hardware-examples --example maix_dock_xip --target riscv64imac-unknown-none-elf`.
+The instruction step requires suitable existing flash bytes and a set Quad
+Enable bit.
+
+### Boot the LCD spectrum from XIP
+
+The ROM loads `maix_dock_xip_boot` into SRAM at `0x80000000`. The first stage
+enables the SPI3 XIP mapping, copies the spectrum's initialized data into SRAM
+at `0x80010000`, and jumps to the spectrum entry at `0x54000310`. The spectrum
+startup clears BSS and sets up its stack. Its code stays in flash and DMA buffers
+stay in uncached SRAM.
+
+From the workspace root, build and flash with the workspace version of kprog:
+
+```sh
+cargo build -p kendryte-k210 --release --features hardware-examples \
+  --example maix_dock_xip_boot --target riscv64imac-unknown-none-elf
+K210_XIP_SPECTRUM=1 cargo build -p kendryte-k210 --release --features hardware-examples \
+  --example maix_dock_spectrum --target riscv64imac-unknown-none-elf
+cargo run -p kprog --release -- flash \
+  --firmware target/riscv64imac-unknown-none-elf/release/examples/maix_dock_xip_boot \
+  --xip-app target/riscv64imac-unknown-none-elf/release/examples/maix_dock_spectrum \
+  --expect 'PASS LIVE spectrum'
+```
+
+This replaces the existing boot image at flash offset zero. The first stage
+requires the NOR flash Quad Enable bit to be set. Keep the build variable unset
+for the normal SRAM-linked spectrum build.
+
+On the connected Maix Dock, the first stage was 420 bytes, the XIP code was
+31,984 bytes, and the initialized data copied into SRAM was 7,976 bytes. The
+40,744-byte combined image fit in the same ten 4 KiB sectors as the previous
+spectrum image. kprog verified the flash readback, reset into flash boot, and
+received `PASS LIVE spectrum` after the third microphone, FFT, and LCD frame.
 
 ## Mutation validation and limits
 

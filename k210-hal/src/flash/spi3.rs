@@ -12,12 +12,17 @@ pub enum Spi3Error {
     Clock(ClockError),
     InvalidFrequency,
     InvalidCommand,
+    OutOfBounds,
+    QuadDisabled,
     InvalidTimeout,
     Timeout,
     Overrun,
     #[cfg(feature = "async")]
     Dma(crate::dma::Error),
 }
+/// Requested clock for blocking quad-output reads. The even SPI3 divider may
+/// yield a lower actual rate when the source clock differs from 390 MHz.
+pub const DEFAULT_QUAD_READ_HZ: u32 = 65_000_000;
 pub struct Spi3<'d, 'c, M: Mode = Blocking> {
     regs: Option<pac::SPI3>,
     clocks: &'c Clocks,
@@ -145,6 +150,77 @@ impl<'d, 'c> Spi3<'d, 'c> {
         }
         Ok(())
     }
+
+    /// Read through the flash's 1-1-4 Quad Output Fast Read (`0x6B`) command.
+    /// Uses 65 MHz by default on the tested 390 MHz SPI3 source, splitting
+    /// requests into FIFO-sized chunks so polling cannot overrun the RX FIFO.
+    /// Requires the common status-register-2 Quad Enable bit to be set.
+    /// Restores the normal single-line bus configuration before returning.
+    pub fn read_quad(&mut self, offset: u32, out: &mut [u8]) -> Result<(), Spi3Error> {
+        if out.is_empty() {
+            return Ok(());
+        }
+        if u64::from(offset) + out.len() as u64 > 0x0100_0000 {
+            return Err(Spi3Error::OutOfBounds);
+        }
+        let mut status2 = [0];
+        self.command(&[0x35], &[], &mut status2)?;
+        if status2[0] & 0x02 == 0 {
+            return Err(Spi3Error::QuadDisabled);
+        }
+        let div = divider_with_limit(self.source, DEFAULT_QUAD_READ_HZ, DEFAULT_QUAD_READ_HZ)
+            .ok_or(Spi3Error::InvalidFrequency)?;
+        self.stop();
+        let r = self.regs.as_ref().unwrap();
+        let old_div = r.baudr.read().bits();
+        let old_delay = r.rx_sample_delay.read().bits();
+        unsafe {
+            r.baudr.write(|w| w.bits(u32::from(div)));
+            r.rx_sample_delay.write(|w| w.bits(0));
+        }
+        let result = (|| {
+            for (index, chunk) in out.chunks_mut(16).enumerate() {
+                let address = offset + (index * 16) as u32;
+                r.icr.read();
+                unsafe {
+                    r.ser.write(|w| w.bits(0));
+                    r.ssienr.write(|w| w.bits(0));
+                    r.ctrlr0.write(|w| w.bits(7 | (3 << 10) | (2 << 22)));
+                    r.ctrlr1.write(|w| w.bits((chunk.len() - 1) as u32));
+                    r.spi_ctrlr0
+                        .write(|w| w.bits((8 << 11) | (2 << 8) | (6 << 2)));
+                    r.ssienr.write(|w| w.bits(1));
+                    r.dr[0].write(|w| w.bits(0x6b));
+                    r.dr[0].write(|w| w.bits(address));
+                    r.ser.write(|w| w.bits(1));
+                }
+                let start = crate::delay::cycle_count();
+                for byte in chunk {
+                    loop {
+                        self.check(start)?;
+                        if r.rxflr.read().bits() != 0 {
+                            *byte = r.dr[0].read().bits() as u8;
+                            break;
+                        }
+                    }
+                }
+                while r.sr.read().bits() & 5 != 4 {
+                    self.check(start)?;
+                }
+                self.stop();
+            }
+            Ok(())
+        })();
+        self.stop();
+        unsafe {
+            r.baudr.write(|w| w.bits(old_div));
+            r.rx_sample_delay.write(|w| w.bits(old_delay));
+            r.ctrlr0.write(|w| w.bits(7));
+            r.ctrlr1.write(|w| w.bits(0));
+            r.spi_ctrlr0.write(|w| w.bits(0));
+        }
+        result
+    }
 }
 impl Bus for Spi3<'_, '_> {
     type Error = Spi3Error;
@@ -243,7 +319,10 @@ impl<M: Mode> Drop for Spi3<'_, '_, M> {
     }
 }
 fn divider(source: u32, hz: u32) -> Option<u16> {
-    if hz == 0 || hz > 25_000_000 {
+    divider_with_limit(source, hz, 25_000_000)
+}
+fn divider_with_limit(source: u32, hz: u32, limit: u32) -> Option<u16> {
+    if hz == 0 || hz > limit {
         return None;
     }
     let d = (u64::from(source).div_ceil(u64::from(hz)).max(2) + 1) & !1;

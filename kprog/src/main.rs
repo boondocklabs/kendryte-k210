@@ -53,6 +53,9 @@ enum Command {
         port: Option<String>,
         #[arg(long)]
         firmware: std::path::PathBuf,
+        /// Append a Maix Dock XIP ELF after the ROM-loaded first stage.
+        #[arg(long)]
+        xip_app: Option<std::path::PathBuf>,
         /// Override the bundled SRAM flash loader ELF.
         #[arg(long)]
         loader: Option<std::path::PathBuf>,
@@ -240,13 +243,23 @@ fn u64le(data: &[u8], offset: usize) -> Result<u64, String> {
     Ok(u64::from_le_bytes(get(data, offset)?))
 }
 
-fn elf_payload(elf: &[u8]) -> Result<Vec<u8>, String> {
+struct LoadSegment<'a> {
+    virtual_address: u64,
+    physical_address: u64,
+    memory_len: u64,
+    flags: u32,
+    data: &'a [u8],
+}
+
+fn load_segments(elf: &[u8], entry: u64) -> Result<Vec<LoadSegment<'_>>, String> {
     if elf.get(..7) != Some(&b"\x7fELF\x02\x01\x01"[..])
         || u16le(elf, 16)? != 2
         || u16le(elf, 18)? != 243
-        || u64le(elf, 24)? != SRAM
+        || u64le(elf, 24)? != entry
     {
-        return Err("expected little-endian RV64 executable with entry 0x80000000".into());
+        return Err(format!(
+            "expected little-endian RV64 executable with entry {entry:#x}"
+        ));
     }
     let phoff = usize::try_from(u64le(elf, 32)?).map_err(|_| "invalid headers")?;
     let phsize = usize::from(u16le(elf, 54)?);
@@ -271,17 +284,36 @@ fn elf_payload(elf: &[u8]) -> Result<Vec<u8>, String> {
         if file_len == 0 {
             continue;
         }
-        if vaddr != paddr
-            || paddr < SRAM
-            || paddr.checked_add(mem_len).is_none_or(|end| end > SRAM_END)
-            || file_len as u64 > mem_len
-        {
-            return Err("file-backed segment outside main SRAM".into());
+        if file_len as u64 > mem_len {
+            return Err("ELF segment file size exceeds its memory size".into());
         }
         let data = elf
             .get(file_offset..file_offset.checked_add(file_len).ok_or("invalid segment")?)
             .ok_or("truncated segment")?;
-        segments.push(((paddr - SRAM) as usize, data, flags));
+        segments.push(LoadSegment {
+            virtual_address: vaddr,
+            physical_address: paddr,
+            memory_len: mem_len,
+            flags,
+            data,
+        });
+    }
+    Ok(segments)
+}
+
+fn elf_payload(elf: &[u8]) -> Result<Vec<u8>, String> {
+    let mut segments = Vec::new();
+    for segment in load_segments(elf, SRAM)? {
+        let paddr = segment.physical_address;
+        if segment.virtual_address != paddr
+            || paddr < SRAM
+            || paddr
+                .checked_add(segment.memory_len)
+                .is_none_or(|end| end > SRAM_END)
+        {
+            return Err("file-backed segment outside main SRAM".into());
+        }
+        segments.push(((paddr - SRAM) as usize, segment.data, segment.flags));
     }
     if !segments
         .iter()
@@ -324,6 +356,59 @@ fn boot_image(payload: &[u8]) -> Vec<u8> {
     image.extend_from_slice(payload);
     image.extend_from_slice(&Sha256::digest(&image));
     image
+}
+
+fn append_xip_app(image: &mut Vec<u8>, elf: &[u8]) -> Result<(), String> {
+    const FLASH_BASE: u64 = 0x5400_0000;
+    const HEADER_OFFSET: usize = 0x300;
+    const ENTRY: u64 = FLASH_BASE + HEADER_OFFSET as u64 + 16;
+    const DATA_START: u64 = 0x8001_0000;
+    const LIMIT: u64 = FLASH_BASE + 0x480000;
+
+    if image.len() > HEADER_OFFSET {
+        return Err("ROM boot image exceeds the XIP first-stage slot".into());
+    }
+    let segments = load_segments(elf, ENTRY)?;
+    let [code, data] = segments.as_slice() else {
+        return Err("expected one XIP code segment and one SRAM data segment".into());
+    };
+    let code_end = ENTRY
+        .checked_add(code.data.len() as u64)
+        .ok_or("XIP code overflow")?;
+    let data_end = data
+        .physical_address
+        .checked_add(data.data.len() as u64)
+        .ok_or("XIP data overflow")?;
+    if code.virtual_address != ENTRY
+        || code.physical_address != ENTRY
+        || code.flags != 5
+        || code.memory_len != code.data.len() as u64
+        || data.virtual_address != DATA_START
+        || data.flags != 6
+        || data.physical_address < code_end
+        || data.physical_address % 4 != 0
+        || data_end > LIMIT
+        || DATA_START
+            .checked_add(data.memory_len)
+            .is_none_or(|end| end > SRAM + 0x470000)
+        || code.data.len() % 4 != 0
+        || data.data.len() % 4 != 0
+    {
+        return Err("ELF does not match the Maix Dock XIP linker layout".into());
+    }
+    let data_offset = (data.physical_address - FLASH_BASE) as usize;
+    image.resize(HEADER_OFFSET, 0xff);
+    image.extend_from_slice(b"KXIP");
+    image.extend_from_slice(&(data_offset as u32).to_le_bytes());
+    image.extend_from_slice(&(data.data.len() as u32).to_le_bytes());
+    image.extend_from_slice(&[0; 4]);
+    for segment in [code, data] {
+        image.resize((segment.physical_address - FLASH_BASE) as usize, 0xff);
+        for word in segment.data.chunks_exact(4) {
+            image.extend(word.iter().rev().copied());
+        }
+    }
+    Ok(())
 }
 
 fn read_exact_until(
@@ -649,6 +734,7 @@ fn run_sram(
 fn run(
     port_name: &str,
     firmware: &Path,
+    xip_app: Option<&Path>,
     loader: Option<&Path>,
     expect: Option<&str>,
     manual_isp: bool,
@@ -668,7 +754,10 @@ fn run(
     if stub.len() > 0x480000 - 0x10000 || payload.len() > 0x480000 - 37 {
         return Err("firmware or loader exceeds SRAM boot limit".into());
     }
-    let image = boot_image(&payload);
+    let mut image = boot_image(&payload);
+    if let Some(path) = xip_app {
+        append_xip_app(&mut image, &fs::read(path)?)?;
+    }
     let checksum = crc32(&image);
     println!(
         "Firmware: {} bytes; flash image: {} bytes",
@@ -777,6 +866,7 @@ fn main() {
         Command::Flash {
             port,
             firmware,
+            xip_app,
             loader,
             expect,
             manual_isp,
@@ -785,6 +875,7 @@ fn main() {
             run(
                 &port,
                 &firmware,
+                xip_app.as_deref(),
                 loader.as_deref(),
                 expect.as_deref(),
                 manual_isp,
