@@ -590,6 +590,77 @@ impl<M: crate::mode::Mode> Kpu<'_, M> {
     }
 }
 impl Kpu<'_> {
+    /// Upload a planar CHW tensor through the shared DMA engine.
+    /// `staging` holds the tensor's padded physical AI SRAM layout in uncached
+    /// main SRAM; the method returns only after DMA stops using it.
+    pub fn upload_dma(
+        &mut self,
+        tensor: Tensor,
+        data: &[u8],
+        dma: &mut crate::dma::Dma<'_, '_>,
+        staging: &mut [u64],
+    ) -> Result<(), Error> {
+        self.ready()?;
+        if data.len() != tensor.elements() || staging.len() < tensor.storage_bytes() / 8 {
+            return Err(Error::Length);
+        }
+        let words = tensor.storage_bytes() / 8;
+        let stage = &mut staging[..words];
+        stage.fill(0);
+        // SAFETY: u64 staging is fully initialized; byte views cover exactly
+        // its storage and preserve the exclusive mutable borrow.
+        let bytes = unsafe {
+            core::slice::from_raw_parts_mut(stage.as_mut_ptr().cast::<u8>(), tensor.storage_bytes())
+        };
+        for c in 0..tensor.channels {
+            for y in 0..tensor.height {
+                let src = (c * tensor.height + y) * tensor.width;
+                let dst = tensor.physical_offset(c, y, 0) - tensor.offset;
+                bytes[dst..dst + tensor.width].copy_from_slice(&data[src..src + tensor.width]);
+            }
+        }
+        // SAFETY: Tensor::new validated the complete AI SRAM footprint and
+        // this blocking KPU owner has no pending layer. DMA retains both
+        // borrows until completion or controller reset.
+        let destination = unsafe {
+            core::slice::from_raw_parts_mut((AI_BASE + tensor.offset) as *mut u64, words)
+        };
+        dma.copy(stage, destination).map_err(Error::Dma)
+    }
+
+    /// Download AI SRAM through DMA into uncached staging, then unpack CHW.
+    pub fn download_dma(
+        &mut self,
+        tensor: Tensor,
+        data: &mut [u8],
+        dma: &mut crate::dma::Dma<'_, '_>,
+        staging: &mut [u64],
+    ) -> Result<(), Error> {
+        self.ready()?;
+        if data.len() != tensor.elements() || staging.len() < tensor.storage_bytes() / 8 {
+            return Err(Error::Length);
+        }
+        let words = tensor.storage_bytes() / 8;
+        let stage = &mut staging[..words];
+        // SAFETY: validated AI SRAM footprint; a blocking convolution has
+        // finished before this method can be called on the KPU owner.
+        let source =
+            unsafe { core::slice::from_raw_parts((AI_BASE + tensor.offset) as *const u64, words) };
+        dma.copy(source, stage).map_err(Error::Dma)?;
+        // SAFETY: completed DMA initialized every byte of the staging slice.
+        let bytes = unsafe {
+            core::slice::from_raw_parts(stage.as_ptr().cast::<u8>(), tensor.storage_bytes())
+        };
+        for c in 0..tensor.channels {
+            for y in 0..tensor.height {
+                let src = tensor.physical_offset(c, y, 0) - tensor.offset;
+                let dst = (c * tensor.height + y) * tensor.width;
+                data[dst..dst + tensor.width].copy_from_slice(&bytes[src..src + tensor.width]);
+            }
+        }
+        Ok(())
+    }
+
     pub fn set_timeout_us(&mut self, us: u32) -> Result<(), Error> {
         if us == 0 {
             return Err(Error::InvalidTimeout);

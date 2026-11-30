@@ -1,7 +1,9 @@
-//! Blocking DMA for FFT/APU/LCD and optional async SPI/FFT/APU DMA.
+//! Blocking DMA for memory copies, FFT/APU/LCD and optional async peripherals.
 //! All hardware buffers reside in explicitly uncached, reserved RAM.
-//! Owns the whole DMAC; channels 0/1 are private to these transfers. No arbitrary
-//! address API is exposed. See the DSP example/linker script for `.dma` placement.
+//! Owns the whole DMAC; channels 0/1 are private to these transfers. Safe
+//! memory copies accept typed slices in the uncached SRAM aliases. Peripheral
+//! endpoints remain internal to their drivers. See the linker script for
+//! `.dma` placement.
 use crate::{clock::Clocks, delay::cycle_count, pac};
 use core::mem::MaybeUninit;
 
@@ -33,9 +35,61 @@ pub enum Error {
     WorkspaceNotUncached,
     BufferNotUncached,
     InvalidLength,
+    Overlap,
     Timeout,
     TransferFault { channel: u8, status: u64 },
     InvalidTimeout,
+}
+
+mod sealed {
+    pub trait Sealed {}
+    impl Sealed for u8 {}
+    impl Sealed for u16 {}
+    impl Sealed for u32 {}
+    impl Sealed for u64 {}
+}
+
+/// Element types supported by a DMA memory-to-memory transfer.
+pub trait Word: sealed::Sealed + Copy {
+    /// Hardware transfer-width field: 0, 1, 2, or 3 for 1, 2, 4, or 8 bytes.
+    const WIDTH: u8;
+}
+impl Word for u8 {
+    const WIDTH: u8 = 0;
+}
+impl Word for u16 {
+    const WIDTH: u8 = 1;
+}
+impl Word for u32 {
+    const WIDTH: u8 = 2;
+}
+impl Word for u64 {
+    const WIDTH: u8 = 3;
+}
+
+#[derive(Clone, Copy)]
+enum Flow {
+    MemoryToMemory,
+    MemoryToPeripheral,
+    PeripheralToMemory,
+}
+impl Flow {
+    fn bits(self) -> u64 {
+        match self {
+            Self::MemoryToMemory => 0,
+            Self::MemoryToPeripheral => 1,
+            Self::PeripheralToMemory => 2,
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
+struct Transfer {
+    source: u64,
+    destination: u64,
+    beats: usize,
+    width: u8,
+    flow: Flow,
 }
 
 pub struct Dma<'w, 'c> {
@@ -114,20 +168,72 @@ impl<'w, 'c> Dma<'w, 'c> {
         width: u8,
         to_peripheral: bool,
     ) {
+        let flow = if to_peripheral {
+            Flow::MemoryToPeripheral
+        } else {
+            Flow::PeripheralToMemory
+        };
+        self.configure_transfer(
+            ch,
+            Transfer {
+                source,
+                destination: dest,
+                beats: words,
+                width,
+                flow,
+            },
+        );
+    }
+    fn configure_transfer(&self, ch: usize, transfer: Transfer) {
         let c = &self.regs.channel[ch];
-        let cfg = channel_cfg(ch as u8, to_peripheral);
-        let ctl = channel_ctl(width, to_peripheral);
+        let cfg = channel_cfg_flow(ch as u8, transfer.flow);
+        let ctl = channel_ctl_flow(transfer.width, transfer.flow);
         // SAFETY: private fixed channels, validated internal buffer sizes and FIFO endpoints.
         unsafe {
             c.cfg.write(|w| w.bits(cfg));
-            c.sar.write(|w| w.bits(source));
-            c.dar.write(|w| w.bits(dest));
+            c.sar.write(|w| w.bits(transfer.source));
+            c.dar.write(|w| w.bits(transfer.destination));
             c.ctl.write(|w| w.bits(ctl));
-            c.block_ts.write(|w| w.bits((words - 1) as u64));
+            c.block_ts.write(|w| w.bits((transfer.beats - 1) as u64));
             c.intsignal_en.write(|w| w.bits(0));
             c.intstatus_en.write(|w| w.bits(0x1fe3));
             c.intclear.write(|w| w.bits(0x1fe3));
         }
+    }
+    /// Copy nonoverlapping uncached SRAM or AI SRAM slices using channel 0.
+    ///
+    /// Source and destination must have the same number of elements and live
+    /// in the uncached 0x4000_0000..0x4080_0000 alias. Cached slices are
+    /// rejected to avoid stale reads and invisible writes. The operation is
+    /// synchronous: both borrows are released only after completion or reset.
+    pub fn copy<T: Word>(&mut self, source: &[T], destination: &mut [T]) -> Result<(), Error> {
+        let bytes = core::mem::size_of_val(source);
+        if !valid_copy_length(source.len(), destination.len()) {
+            return Err(Error::InvalidLength);
+        }
+        let from = source.as_ptr() as usize;
+        let to = destination.as_mut_ptr() as usize;
+        if !dma_memory_range(from, bytes) || !dma_memory_range(to, bytes) {
+            return Err(Error::BufferNotUncached);
+        }
+        if from < to + bytes && to < from + bytes {
+            return Err(Error::Overlap);
+        }
+        self.configure_transfer(
+            0,
+            Transfer {
+                source: from as u64,
+                destination: to as u64,
+                beats: source.len(),
+                width: T::WIDTH,
+                flow: Flow::MemoryToMemory,
+            },
+        );
+        fence();
+        // SAFETY: exclusive controller ownership, validated regions and
+        // nonoverlapping slice borrows remain live through finish/reset.
+        self.regs.chen.write(|w| unsafe { w.bits((1 << 8) | 1) });
+        self.finish(1)
     }
     fn finish(&mut self, channels: u64) -> Result<(), Error> {
         let start = cycle_count();
@@ -222,22 +328,59 @@ impl Drop for Dma<'_, '_> {
 fn valid_lcd_length(words: usize) -> bool {
     (1..=0x40_0000).contains(&words)
 }
+fn valid_copy_length(source: usize, destination: usize) -> bool {
+    source == destination && (1..=0x40_0000).contains(&source)
+}
+fn dma_memory_range(address: usize, len: usize) -> bool {
+    address >= 0x4000_0000
+        && address
+            .checked_add(len)
+            .is_some_and(|end| end <= 0x4080_0000)
+}
 pub(crate) fn uncached_range(address: usize, len: usize) -> bool {
     address >= 0x4000_0000
         && address
             .checked_add(len)
             .is_some_and(|end| end <= 0x4060_0000)
 }
+#[cfg(test)]
 fn channel_cfg(ch: u8, tx: bool) -> u64 {
-    let flow = if tx { 1u64 } else { 2 };
-    (flow << 32)
-        | if tx { 1 << 35 } else { 1 << 36 }
+    channel_cfg_flow(
+        ch,
+        if tx {
+            Flow::MemoryToPeripheral
+        } else {
+            Flow::PeripheralToMemory
+        },
+    )
+}
+#[cfg(any(test, feature = "async"))]
+fn channel_ctl(width: u8, tx: bool) -> u64 {
+    channel_ctl_flow(
+        width,
+        if tx {
+            Flow::MemoryToPeripheral
+        } else {
+            Flow::PeripheralToMemory
+        },
+    )
+}
+fn channel_cfg_flow(ch: u8, flow: Flow) -> u64 {
+    (flow.bits() << 32)
+        | match flow {
+            Flow::MemoryToMemory => 0,
+            Flow::MemoryToPeripheral => 1 << 35,
+            Flow::PeripheralToMemory => 1 << 36,
+        }
         | (u64::from(ch) << 39)
         | (u64::from(ch) << 44)
 }
-fn channel_ctl(width: u8, tx: bool) -> u64 {
-    4 | if tx { 1 << 6 } else { 1 << 4 }
-        | (u64::from(width) << 8)
+fn channel_ctl_flow(width: u8, flow: Flow) -> u64 {
+    4 | match flow {
+        Flow::MemoryToMemory => 0,
+        Flow::MemoryToPeripheral => 1 << 6,
+        Flow::PeripheralToMemory => 1 << 4,
+    } | (u64::from(width) << 8)
         | (u64::from(width) << 11)
         | (1 << 14)
         | (1 << 18)
@@ -289,5 +432,21 @@ mod tests {
         assert_eq!((rx >> 44) & 15, 1);
         assert_eq!((channel_ctl(3, true) >> 8) & 7, 3);
         assert_eq!((channel_ctl(3, true) >> 6) & 1, 1);
+        let memory = channel_cfg_flow(0, Flow::MemoryToMemory);
+        assert_eq!((memory >> 32) & 7, 0);
+        assert_eq!((memory >> 35) & 3, 0);
+        let control = channel_ctl_flow(3, Flow::MemoryToMemory);
+        assert_eq!((control >> 4) & 5, 0);
+        assert_eq!((control >> 8) & 7, 3);
+    }
+    #[test]
+    fn memory_transfer_bounds_and_aliases() {
+        assert!(!valid_copy_length(0, 0));
+        assert!(valid_copy_length(32, 32));
+        assert!(!valid_copy_length(32, 31));
+        assert!(!valid_copy_length(0x40_0001, 0x40_0001));
+        assert!(dma_memory_range(0x4060_0000, 2 * 1024 * 1024));
+        assert!(!dma_memory_range(0x4080_0000, 8));
+        assert!(!dma_memory_range(0x8060_0000, 8));
     }
 }

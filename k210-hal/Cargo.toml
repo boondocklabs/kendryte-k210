@@ -137,3 +137,7 @@ required-features = ["hardware-examples"]
 [[example]]
 name = "maix_dock_xip_boot"
 required-features = ["hardware-examples"]
+
+[[example]]
+name = "maix_dock_dma_engine"
+required-features = ["hardware-examples"]

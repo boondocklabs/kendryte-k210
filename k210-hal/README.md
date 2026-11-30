@@ -26,7 +26,7 @@ provides GPIO, serial, SPI, I2C, interrupts/timers, LCD display, GC0328 camera c
 | `sha256` | One-shot hardware SHA-256; Blocking or native async input DMA |
 | `fft` | 64/128/256/512-point signed complex FFT/IFFT; stage scaling; blocking or async DMA |
 | `apu` | I2S0 input, delays, FIRs, gain, downsampling, internal FFT; blocking or async voice/direction DMA |
-| `dma` | Exclusive DMAC channels 0/1 for DSP/LCD and async SPI; uncached staging, IRQ completion |
+| `dma` | Exclusive DMAC channels 0/1; typed memory copies, DSP/LCD and async SPI; uncached staging, IRQ completion |
 | `yolo` | Sipeed YOLOv2 face decoder; confidence filtering, box clipping and IoU NMS |
 | `kmodel` | Validated 8-bit v3 model loading; KPU layers and supported CPU operators |
 | `kpu` | 8-bit convolution, pooling, batchnorm/activation, AI SRAM tensors; blocking or IRQ-driven layers |
@@ -34,10 +34,22 @@ provides GPIO, serial, SPI, I2C, interrupts/timers, LCD display, GC0328 camera c
 | `lcd` | ST7789 320×240; blocking or async DMA transport; RGB565 images, rotation, graphics canvas |
 | `delay` | RV64 machine-cycle busy waits; `embedded-hal` 1.0 `DelayNs` |
 
-SPI2 slave, quad/XIP flash, I2C target/10-bit modes, general-purpose DMA, ordinary GPIO, arbitrary PLL
+SPI2 slave, quad/XIP flash, I2C target/10-bit modes, arbitrary DMA peripheral endpoints, ordinary GPIO, arbitrary PLL
 reprogramming, other accelerators, and a general-purpose startup runtime are not implemented yet.
 A minimal SRAM startup that can also be loaded by the flash boot ROM, and a direct
 trap-entry example, are included for the Maix Dock.
+
+## Blocking DMA memory copies
+
+`dma::Dma::copy` copies equal-length `u8`, `u16`, `u32`, or `u64` slices in
+uncached main or AI SRAM. It rejects overlap, invalid addresses, and transfers
+larger than the DMAC block limit. The call completes before returning, so source
+and destination borrows remain valid through the hardware transfer. LCD, FFT,
+and APU transfers share the same flow/width configuration core. Blocking KPU
+offers `upload_dma` and `download_dma` with caller-provided uncached staging for
+its padded AI SRAM tensor layout. See
+[hardware/dma-engine-validation.md](hardware/dma-engine-validation.md).
+
 Application trap dispatch and synchronized ISR state remain runtime responsibilities.
 The PAC is re-exported as `pac` for peripherals outside this HAL's coverage.
 
@@ -309,7 +321,9 @@ cancellation stopped the accelerator. If hardware stalls, wrap that wait in a
 runtime timeout; no unproven reset releases or reuses its storage. Expert layer
 pointers retain the unsafe API's permanent-storage requirements.
 
-Initialization, parameter copies and KPU AI SRAM upload/download remain CPU work.
+Initialization and parameter copies remain CPU work. Blocking KPU tensor
+upload/download can use DMA with uncached staging; async KPU uses its existing
+CPU tensor path.
 `kmodel::Runtime::run` targets Blocking KPU. With the async feature,
 `run_async(&mut kpu, &mut dma, input).await` uses calculation interrupts for
 SRAM layers and native output FIFO DMA for CPU-bound tensors (maximum 16 KiB).
