@@ -153,7 +153,7 @@ extern "C" fn rust_main() -> ! {
                     features[INPUT_LEN - 40..].copy_from_slice(&feature);
                     frame_count += 1;
                     next_frame += 320;
-                    if frame_count >= 49 && frame_count % 10 == 0 {
+                    if frame_count >= 49 && frame_count.is_multiple_of(10) {
                         let scores = infer(features, scratch);
                         let (label, score) = best_label(&scores);
                         writeln!(

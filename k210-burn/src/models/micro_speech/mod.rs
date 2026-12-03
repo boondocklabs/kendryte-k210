@@ -40,12 +40,12 @@ pub fn infer(features: &[i8; INPUT_LEN], scratch: &mut Scratch) -> [u8; 4] {
                 let mut acc = CONV_BIAS[ch];
                 for ky in 0..10 {
                     let iy = oy * 2 + ky;
-                    if iy < 4 || iy >= 53 {
+                    if !(4..53).contains(&iy) {
                         continue;
                     }
                     for kx in 0..8 {
                         let ix = ox * 2 + kx;
-                        if ix < 3 || ix >= 43 {
+                        if !(3..43).contains(&ix) {
                             continue;
                         }
                         let input = i32::from(features[(iy - 4) * 40 + ix - 3]) - INPUT_ZERO[0];

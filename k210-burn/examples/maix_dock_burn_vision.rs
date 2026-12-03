@@ -181,7 +181,7 @@ extern "C" fn rust_main() -> ! {
             .unwrap();
 
         frames += 1;
-        if frames <= 3 || frames % 16 == 0 {
+        if frames <= 3 || frames.is_multiple_of(16) {
             let ms = cycles().wrapping_sub(start) * 1000 / u64::from(clocks.cpu().0);
             writeln!(
                 uart,

@@ -46,7 +46,7 @@ on, right, stop, up, yes, silence, unknown.
 cargo build --locked --offline -p k210-burn --release \
   --features hardware-examples --example maix_dock_kws_bench \
   --target riscv64imac-unknown-none-elf
-target/debug/kprog sram --port /dev/cu.usbserial-1112410 \
+target/debug/kprog sram --port /dev/cu.usbserial-YOUR-PORT \
   --firmware target/riscv64imac-unknown-none-elf/release/examples/maix_dock_kws_bench \
   --expect 'READY KWS bench complete'
 ```
@@ -77,7 +77,7 @@ wordmark, sent through LCD DMA at startup.
 cargo build --locked --offline -p k210-burn --release \
   --features hardware-examples --example maix_dock_kws_live \
   --target riscv64imac-unknown-none-elf
-target/debug/kprog sram --port /dev/cu.usbserial-1112410 \
+target/debug/kprog sram --port /dev/cu.usbserial-YOUR-PORT \
   --firmware target/riscv64imac-unknown-none-elf/release/examples/maix_dock_kws_live \
   --expect 'READY KWS live microphone'
 ```

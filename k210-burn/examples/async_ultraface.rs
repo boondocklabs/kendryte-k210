@@ -225,7 +225,7 @@ mod hardware {
             let displayed = super::cycles();
             frame_number += 1;
             window_frames += 1;
-            if frame_number <= 3 || frame_number % 16 == 0 {
+            if frame_number <= 3 || frame_number.is_multiple_of(16) {
                 let hz = u64::from(clocks.cpu().0);
                 let us = |a: u64, b: u64| b.wrapping_sub(a) * 1_000_000 / hz;
                 let fps_x10 =

@@ -1,6 +1,7 @@
 //! Ahead-of-time runner for the pretrained UltraFace UltraSlim INT8 TFLite model.
 //! Activations are NHWC unsigned-offset INT8; KPU transfers use planar CHW.
 //! Burn Flex computes face probabilities from the trained detector heads.
+#![allow(clippy::excessive_precision)] // Preserve exported model scales.
 
 extern crate alloc;
 
@@ -388,7 +389,7 @@ impl<'a> Runtime<'a> {
         for id in [133, 136, 142] {
             let scores = self.output(id)?;
             let quant = desc(id)?;
-            for pair in scores.chunks_exact(2) {
+            for pair in scores.as_chunks::<2>().0 {
                 logits.push((f32::from(pair[1]) - f32::from(pair[0])) * quant.scale);
             }
         }
@@ -469,7 +470,7 @@ mod tests {
         for id in [133, 136, 142] {
             let scores = runtime.head(id).unwrap();
             let quant = desc(id).unwrap();
-            for pair in scores.chunks_exact(2) {
+            for pair in scores.as_chunks::<2>().0 {
                 let logit = (f32::from(pair[1]) - f32::from(pair[0])) * quant.scale;
                 let expected = 1.0 / (1.0 + libm::expf(-logit));
                 assert!((probabilities[index] - expected).abs() < 1e-5);

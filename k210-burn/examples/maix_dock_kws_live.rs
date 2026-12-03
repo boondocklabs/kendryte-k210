@@ -84,7 +84,7 @@ impl DrawTarget for StatusCanvas<'_> {
             let position = point.y as usize * STATUS_WIDTH + point.x as usize;
             let word = &mut self.words[position / 2];
             let color = u32::from(color.into_storage());
-            if position % 2 == 0 {
+            if position.is_multiple_of(2) {
                 *word = (*word & 0x0000_ffff) | (color << 16);
             } else {
                 *word = (*word & 0xffff_0000) | color;
@@ -151,7 +151,7 @@ extern "C" fn rust_main() -> ! {
     let frame = unsafe { &mut *core::ptr::addr_of_mut!(STATUS_FRAME) };
     for (word, pixels) in frame.words[..LOGO_WORDS]
         .iter_mut()
-        .zip(BURN_LOGO.chunks_exact(4))
+        .zip(BURN_LOGO.as_chunks::<4>().0)
     {
         *word = u32::from_be_bytes([pixels[0], pixels[1], pixels[2], pixels[3]]);
     }
@@ -180,7 +180,7 @@ extern "C" fn rust_main() -> ! {
     let mut frontend = Frontend::new();
     let reference_wav = include_bytes!("../models/micro-speech/yes_1000ms.wav");
     let reference_mfcc = include_bytes!("../models/mlperf-tiny/fixtures/yes_mfcc_reference.bin");
-    for (sample, bytes) in clip.iter_mut().zip(reference_wav[44..].chunks_exact(2)) {
+    for (sample, bytes) in clip.iter_mut().zip(reference_wav[44..].as_chunks::<2>().0) {
         *sample = i16::from_le_bytes([bytes[0], bytes[1]]);
     }
     frontend.extract(clip, features);

@@ -5,7 +5,7 @@ Burn Flex face scoring. A new Burn-backed FPS run is recorded at the end.
 
 On 2026-11-29, the examples were built in release mode for
 `riscv64imac-unknown-none-elf` and uploaded to the attached Maix Dock via
-`kprog sram` on `/dev/cu.usbserial-1112410`. No flash commands were sent.
+`kprog sram` on the Dock's USB serial port. No flash commands were sent.
 The KPU clock reported 390 MHz.
 
 `maix_dock_ultraface_graph_probe` uses the original trained INT8 TFLite

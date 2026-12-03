@@ -41,9 +41,9 @@ fn features_for_1s(fft: &mut Fft<'_>, dma: &mut Dma<'_, '_>, wav: &[u8; 32044]) 
     let mut output = [Complex::default(); 512];
     let mut spectrum = [(0i16, 0i16); 257];
     for frame in 0..49 {
-        for i in 0..480 {
+        for (i, sample) in pcm.iter_mut().enumerate() {
             let pos = 44 + (frame * 320 + i) * 2;
-            pcm[i] = i16::from_le_bytes([wav[pos], wav[pos + 1]]);
+            *sample = i16::from_le_bytes([wav[pos], wav[pos + 1]]);
         }
         let shift = Frontend::prepare(&pcm, &mut prepared);
         for i in 0..512 {
@@ -135,5 +135,7 @@ extern "C" fn rust_main() -> ! {
         .unwrap();
     }
     writeln!(uart, "READY feature fixture complete\r").unwrap();
-    loop {}
+    loop {
+        core::hint::spin_loop();
+    }
 }

@@ -96,12 +96,12 @@ impl Runtime {
 
     fn postprocess(&self) -> [u8; CLASSES] {
         let mut pooled = [0i32; 64];
-        for c in 0..64 {
+        for (c, value) in pooled.iter_mut().enumerate() {
             let mut sum = 0i32;
             for p in 0..125 {
                 sum += i32::from(self.output[c * 125 + p]);
             }
-            pooled[c] = (sum + 62) / 125;
+            *value = (sum + 62) / 125;
         }
         let mut logits = [0f32; CLASSES];
         let fc_scale = FC_INPUT_SCALE * f32_at(FC_SCALES) / FC_OUTPUT_SCALE;

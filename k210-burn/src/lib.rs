@@ -161,8 +161,7 @@ impl<'a, 'c> Router<'a, 'c> {
                     Quantization::default(),
                 )
                 .map_err(Error)?;
-            let mut result = Vec::new();
-            result.resize(conv.output().elements(), 0u8);
+            let mut result = alloc::vec![0u8; conv.output().elements()];
             self.kpu
                 .download(conv.output(), &mut result)
                 .map_err(Error)?;
@@ -180,12 +179,14 @@ impl<'a, 'c> Router<'a, 'c> {
     }
 }
 
+type PreparedConv = (Conv2d, Vec<u8>, Vec<u8>, [usize; 4]);
+
 fn prepare(
     input: &Tensor<4>,
     weight: &Tensor<4>,
     bias: Option<&Tensor<1>>,
     options: &ConvOptions<2>,
-) -> Option<(Conv2d, Vec<u8>, Vec<u8>, [usize; 4])> {
+) -> Option<PreparedConv> {
     let [batch, channels, height, width] = input.dims();
     let [output_channels, weight_channels, kernel_height, kernel_width] = weight.dims();
     if batch != 1

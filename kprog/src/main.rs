@@ -404,7 +404,7 @@ fn append_xip_app(image: &mut Vec<u8>, elf: &[u8]) -> Result<(), String> {
     image.extend_from_slice(&[0; 4]);
     for segment in [code, data] {
         image.resize((segment.physical_address - FLASH_BASE) as usize, 0xff);
-        for word in segment.data.chunks_exact(4) {
+        for word in segment.data.as_chunks::<4>().0 {
             image.extend(word.iter().rev().copied());
         }
     }
