@@ -17,7 +17,4 @@ SRAM upload verified; no flash commands sent.
 ```
 
 The 131 µs difference covers one upload and one download. DMA does not remove
-the CPU's CHW packing and unpacking work. The full graph's DMA path subsequently
-matched both reference heads and both decoded face boxes on the board. The
-double-buffered camera/KPU run and FPS are recorded in
-[yolo-live-validation.md](yolo-live-validation.md).
+the CPU's CHW packing and unpacking work.

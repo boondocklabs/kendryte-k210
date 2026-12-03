@@ -251,6 +251,15 @@ impl<'a, 'c> Camera<'a, 'c> {
     pub fn xclk_hz(&self) -> u32 {
         self.xclk
     }
+    /// Set the GC0328's horizontal mirror and vertical flip before capture.
+    /// Both enabled rotate the sensor image by 180 degrees. Page 0 register
+    /// 0x17 uses bit 0 for mirror and bit 1 for flip; retain its other bits.
+    pub fn set_mirror_flip(&mut self, mirror: bool, flip: bool) -> Result<(), Error> {
+        self.write_reg(0xfe, 0)?;
+        let current = self.read_reg(0x17)?;
+        let value = (current & !0x03) | u8::from(mirror) | (u8::from(flip) << 1);
+        self.write_reg(0x17, value)
+    }
     fn check(&self, start: u64, seconds_divisor: u64) -> Result<(), Error> {
         let abort = self.i2c.tx_abrt_source.read().bits();
         if abort != 0 {

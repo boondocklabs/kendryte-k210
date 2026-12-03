@@ -705,8 +705,8 @@ by the loader, checks the smoke-test results, and verifies a UART echo. It does
 not write SPI flash. Opening or closing this board's CH340 serial port can reset
 it; reset or power-cycle restores the installed MaixPy firmware.
 The Rust `kprog` can also upload an ELF to SRAM and wait for its ready message,
-without invoking the flash writer. Install it from the workspace root with
-`cargo install --locked --path kprog` first:
+without invoking the flash writer. These examples assume the published `kprog`
+binary is installed on `PATH` (`cargo install --locked kprog`):
 
 ```sh
 kprog sram \
@@ -1029,6 +1029,12 @@ cargo build --release --features hardware-examples --example maix_dock_kpu \
 See [KPU hardware validation](hardware/kpu-validation.md) for numerical test
 coverage and limits. The tests use generated weights and tensors, without a
 model file, host inference substitute or SPI-flash writes.
+
+### Workspace vision integrations
+
+The [Burn routing crate](../k210-burn/README.md) provides Burn Flex and KPU
+convolution routing. The [UltraFace model in Burn](../k210-burn/models/ultraface/README.md) contains
+the trained model, inference runtime, camera examples, and board validation.
 
 ## kmodel loading and camera inference
 

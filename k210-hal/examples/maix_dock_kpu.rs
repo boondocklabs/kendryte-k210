@@ -129,6 +129,18 @@ extern "C" fn rust_main() -> ! {
         }
     }
     writeln!(uart, "PASS KPU max-pool 2x2\r").unwrap();
+    for (pool, dx) in [(Pool::SampleTopLeft2, 0), (Pool::SampleTopRight2, 1)] {
+        let c = Conv2d::new(t, 0x10000, 1, Kernel::Pointwise, pool).unwrap();
+        kpu.convolve(c, &[1], &bn[..1], &activation, Quantization::default())
+            .unwrap();
+        kpu.download(c.output(), &mut output[..16]).unwrap();
+        for y in 0..4 {
+            for x in 0..4 {
+                check_eq!(output[y * 4 + x], input[(y * 2) * 8 + x * 2 + dx]);
+            }
+        }
+    }
+    writeln!(uart, "PASS KPU 2x2 left/right sampling\r").unwrap();
     for width in [8, 17, 33, 72] {
         writeln!(uart, "KPU testing channel packing width={}\r", width).unwrap();
         let t = Tensor::new(0, width, 4, 2).unwrap();

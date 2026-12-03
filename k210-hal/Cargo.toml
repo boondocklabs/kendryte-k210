@@ -79,6 +79,10 @@ name = "maix_dock_kpu"
 required-features = ["hardware-examples"]
 
 [[example]]
+name = "maix_dock_dma_engine"
+required-features = ["hardware-examples"]
+
+[[example]]
 name = "maix_dock_kmodel"
 required-features = ["hardware-examples"]
 
@@ -119,14 +123,6 @@ name = "maix_dock_flash"
 required-features = ["hardware-examples"]
 
 [[example]]
-name = "maix_dock_flash_loader"
-required-features = ["hardware-examples"]
-
-[[example]]
-name = "maix_dock_e8"
-required-features = ["hardware-examples"]
-
-[[example]]
 name = "maix_dock_qspi"
 required-features = ["hardware-examples"]
 
@@ -135,9 +131,13 @@ name = "maix_dock_xip"
 required-features = ["hardware-examples"]
 
 [[example]]
-name = "maix_dock_xip_boot"
+name = "maix_dock_flash_loader"
 required-features = ["hardware-examples"]
 
 [[example]]
-name = "maix_dock_dma_engine"
+name = "maix_dock_e8"
+required-features = ["hardware-examples"]
+
+[[example]]
+name = "maix_dock_xip_boot"
 required-features = ["hardware-examples"]

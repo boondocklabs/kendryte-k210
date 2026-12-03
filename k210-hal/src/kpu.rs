@@ -140,12 +140,14 @@ pub enum Pool {
     Average2,
     Max4,
     Average4,
+    SampleTopLeft2,
+    SampleTopRight2,
 }
 impl Pool {
     fn factor(self) -> usize {
         match self {
             Self::None => 1,
-            Self::Max2 | Self::Average2 => 2,
+            Self::Max2 | Self::Average2 | Self::SampleTopLeft2 | Self::SampleTopRight2 => 2,
             _ => 4,
         }
     }
@@ -156,6 +158,8 @@ impl Pool {
             Self::Average2 => 2,
             Self::Max4 => 3,
             Self::Average4 => 4,
+            Self::SampleTopLeft2 => 5,
+            Self::SampleTopRight2 => 6,
         }
     }
 }
@@ -174,6 +178,25 @@ pub struct Quantization {
     pub pad_value: u8,
 }
 impl Quantization {
+    /// Map signed INT8 TFLite convolution operands to the KPU's unsigned bytes.
+    ///
+    /// Store each INT8 operand as `q + 128`. The correction terms then make the
+    /// KPU accumulator equal `sum((input - input_zero) * (weight - weight_zero))`.
+    /// For 3x3 same padding, the pad byte represents real zero.
+    pub fn from_tflite_i8(input_zero: i8, weight_zero: i8, kernel: Kernel) -> Self {
+        let x_zero = i32::from(input_zero) + 128;
+        let w_zero = i32::from(weight_zero) + 128;
+        let area = if kernel == Kernel::Pointwise { 1 } else { 9 };
+        Self {
+            arg_w: -x_zero,
+            shift_w: 0,
+            arg_x: -w_zero,
+            shift_x: 0,
+            arg_add: i64::from(x_zero) * i64::from(w_zero) * area,
+            pad_value: x_zero as u8,
+        }
+    }
+
     fn valid(self) -> bool {
         self.shift_w <= 15
             && self.shift_x <= 15
@@ -246,6 +269,47 @@ impl Activation {
         segments[15].multiplier = 1;
         Self { segments }
     }
+    /// Apply the final power-of-two requantization stage to an INT8 output.
+    ///
+    /// `zero` is the signed TFLite output zero point. `minimum` and `maximum`
+    /// are already shifted to the KPU's unsigned byte domain. The preceding
+    /// batchnorm must produce values scaled by `2^post_shift`.
+    pub fn requantize_i8(
+        zero: i8,
+        minimum: u8,
+        maximum: u8,
+        post_shift: u8,
+    ) -> Result<Self, Error> {
+        if minimum > maximum || post_shift > 24 {
+            return Err(Error::InvalidActivation);
+        }
+        let zero = i64::from(zero) + 128;
+        let low = (i64::from(minimum) - zero) << post_shift;
+        let high = ((i64::from(maximum) - zero) << post_shift).max(low + 1);
+        let mut segments = [Segment {
+            start: SIGN36_MIN,
+            multiplier: 0,
+            shift: 0,
+            bias: minimum,
+        }; 16];
+        segments[1] = Segment {
+            start: low,
+            multiplier: 1,
+            shift: post_shift,
+            bias: minimum,
+        };
+        segments[2] = Segment {
+            start: high,
+            multiplier: 0,
+            shift: 0,
+            bias: maximum,
+        };
+        for (i, segment) in segments.iter_mut().enumerate().skip(3) {
+            segment.start = SIGN36_MAX - 15 + i as i64;
+            segment.bias = maximum;
+        }
+        Self::new(segments)
+    }
     fn words(self) -> [u64; 32] {
         let mut words = [0u64; 32];
         for (i, s) in self.segments.iter().enumerate() {
@@ -279,6 +343,11 @@ impl Conv2d {
         pool: Pool,
     ) -> Result<Self, Error> {
         let factor = pool.factor();
+        // The K210 ignores the pooling field in depthwise mode. Describing a
+        // smaller output then aliases the hardware's full-resolution write.
+        if kernel == Kernel::Depthwise3x3 && pool != Pool::None {
+            return Err(Error::InvalidShape);
+        }
         if input.width < 4
             || (input.width > 64 && input.width % 8 != 0)
             || input.height < 4
@@ -475,19 +544,26 @@ impl<M: crate::mode::Mode> Kpu<'_, M> {
             crate::dma::fence();
             return Ok(());
         }
-        // SAFETY: tensor validated wholly within owned AI SRAM; no layer running.
+        // SAFETY: tensor validated wholly within owned AI SRAM; no layer
+        // running. Every row begins at an eight-byte-aligned physical offset.
         unsafe {
             for n in (0..tensor.storage_bytes()).step_by(8) {
                 core::ptr::write_volatile((AI_BASE + tensor.offset + n) as *mut u64, 0);
             }
-            for (n, &byte) in data.iter().enumerate() {
-                let x = n % tensor.width;
-                let y = (n / tensor.width) % tensor.height;
-                let c = n / (tensor.width * tensor.height);
-                core::ptr::write_volatile(
-                    (AI_BASE + tensor.physical_offset(c, y, x)) as *mut u8,
-                    byte,
-                );
+            for c in 0..tensor.channels {
+                for y in 0..tensor.height {
+                    let row = &data[(c * tensor.height + y) * tensor.width
+                        ..(c * tensor.height + y + 1) * tensor.width];
+                    let physical = AI_BASE + tensor.physical_offset(c, y, 0);
+                    for (word_index, chunk) in row.chunks(8).enumerate() {
+                        let mut bytes = [0u8; 8];
+                        bytes[..chunk.len()].copy_from_slice(chunk);
+                        core::ptr::write_volatile(
+                            (physical + word_index * 8) as *mut u64,
+                            u64::from_le_bytes(bytes),
+                        );
+                    }
+                }
             }
         }
         crate::dma::fence();
@@ -516,14 +592,53 @@ impl<M: crate::mode::Mode> Kpu<'_, M> {
             return Err(Error::Length);
         }
         crate::dma::fence();
-        for (n, byte) in data.iter_mut().enumerate() {
-            let x = n % tensor.width;
-            let y = (n / tensor.width) % tensor.height;
-            let c = n / (tensor.width * tensor.height);
-            // SAFETY: bounds-checked owned SRAM, no calculation running.
-            *byte = unsafe {
-                core::ptr::read_volatile((AI_BASE + tensor.physical_offset(c, y, x)) as *const u8)
-            };
+        for c in 0..tensor.channels {
+            for y in 0..tensor.height {
+                let row = &mut data[(c * tensor.height + y) * tensor.width
+                    ..(c * tensor.height + y + 1) * tensor.width];
+                let physical = AI_BASE + tensor.physical_offset(c, y, 0);
+                for (word_index, chunk) in row.chunks_mut(8).enumerate() {
+                    // SAFETY: the owned AI SRAM row is eight-byte aligned;
+                    // completion was observed before reading its words.
+                    let word = unsafe {
+                        core::ptr::read_volatile((physical + word_index * 8) as *const u64)
+                    };
+                    chunk.copy_from_slice(&word.to_le_bytes()[..chunk.len()]);
+                }
+            }
+        }
+        Ok(())
+    }
+    /// Read even rows and columns of a full-resolution KPU tensor into CHW.
+    /// Use after depthwise convolution when a TFLite stride-two layer is
+    /// lowered to a KPU stride-one convolution. Depthwise KPU pooling is inert.
+    pub fn download_sample_top_left2(
+        &mut self,
+        tensor: Tensor,
+        data: &mut [u8],
+    ) -> Result<(), Error> {
+        self.ready()?;
+        if tensor.width % 2 != 0 || tensor.height % 2 != 0 || data.len() != tensor.elements() / 4 {
+            return Err(Error::Length);
+        }
+        crate::dma::fence();
+        let output_width = tensor.width / 2;
+        let output_height = tensor.height / 2;
+        for c in 0..tensor.channels {
+            for y in 0..output_height {
+                let start = (c * output_height + y) * output_width;
+                let row = &mut data[start..start + output_width];
+                for (group, chunk) in row.chunks_mut(4).enumerate() {
+                    let physical = AI_BASE + tensor.physical_offset(c, y * 2, group * 8);
+                    // SAFETY: this is an aligned read from owned AI SRAM after
+                    // KPU completion; even the last short chunk fits a row.
+                    let word = unsafe { core::ptr::read_volatile(physical as *const u64) };
+                    let bytes = word.to_le_bytes();
+                    for (offset, value) in chunk.iter_mut().enumerate() {
+                        *value = bytes[offset * 2];
+                    }
+                }
+            }
         }
         Ok(())
     }
@@ -873,6 +988,18 @@ mod tests {
         assert!(Conv2d::new(aligned, 0x10000, 2, Kernel::Pointwise, Pool::None).is_ok());
         let bad_output = Tensor::new(0, 136, 4, 2).unwrap();
         assert!(Conv2d::new(bad_output, 0x10000, 2, Kernel::Pointwise, Pool::Max2).is_err());
+        let depthwise_input = Tensor::new(0, 64, 64, 32).unwrap();
+        assert_eq!(
+            Conv2d::new(
+                depthwise_input,
+                0x40000,
+                32,
+                Kernel::Depthwise3x3,
+                Pool::SampleTopLeft2,
+            )
+            .unwrap_err(),
+            Error::InvalidShape
+        );
     }
     #[test]
     fn signed_quantization_activation_and_rejections() {
@@ -915,5 +1042,23 @@ mod tests {
             Pool::None
         )
         .is_err());
+    }
+
+    #[test]
+    fn tflite_int8_mapping_preserves_signed_accumulator() {
+        for kernel in [Kernel::Pointwise, Kernel::Spatial3x3, Kernel::Depthwise3x3] {
+            let q = Quantization::from_tflite_i8(-37, 9, kernel);
+            let area = if kernel == Kernel::Pointwise { 1 } else { 9 };
+            assert_eq!(q.pad_value, 91);
+            for input in [-128i8, -37, 0, 127] {
+                for weight in [-128i8, 9, 0, 127] {
+                    let x = i32::from(input) + 128;
+                    let w = i32::from(weight) + 128;
+                    let actual = area * (x * w + q.arg_x * x + q.arg_w * w) + q.arg_add as i32;
+                    let expected = area * (i32::from(input) + 37) * (i32::from(weight) - 9);
+                    assert_eq!(actual, expected);
+                }
+            }
+        }
     }
 }

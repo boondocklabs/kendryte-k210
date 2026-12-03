@@ -1,5 +1,5 @@
 [workspace]
-members = ["k210-hal", "embassy-kendryte", "kprog"]
+members = ["k210-hal", "embassy-kendryte", "kprog", "k210-burn"]
 default-members = ["k210-hal"]
 resolver = "2"
 

@@ -454,6 +454,9 @@ APU event must not dispatch through an unowned handler during LCD setup.
 
 ## Embassy face detection
 
+The [UltraFace model in k210-burn](../k210-burn/models/ultraface/README.md) contains the
+interrupt driven UltraFace camera and LCD example and its board results.
+
 `examples/async_face.rs` ports the full 320×240 YOLOv2 face demo to async camera,
 KPU model execution and LCD DMA. The paired RGB565/RGB888 camera pipeline arms the
 alternate pair before returning a completed frame, overlapping capture with
